@@ -50,14 +50,11 @@ export default function Header() {
 
             {user && (
               <div className="flex items-center gap-1.5 pl-3 border-l border-zinc-300">
-                <span className="text-[10px] font-bold text-zinc-500 uppercase tracking-wider hidden sm:inline-block">
-                  Workspace:
-                </span>
                 <div className="relative inline-block">
                   <select
                     value={selectedProjectId || ""}
                     onChange={(e) => setSelectedProjectId(e.target.value)}
-                    className="appearance-none bg-white hover:bg-zinc-50 border border-zinc-300 rounded-lg pl-2.5 pr-7 py-1 text-xs font-semibold text-zinc-900 focus:outline-none focus:ring-2 focus:ring-indigo-500 cursor-pointer shadow-2xs transition-colors"
+                    className="appearance-none bg-white hover:bg-zinc-50 border border-zinc-300 rounded-lg pl-2.5 pr-7 py-1 text-sm font-semibold text-zinc-900 focus:outline-none focus:ring-2 focus:ring-indigo-500 cursor-pointer shadow-2xs transition-colors"
                   >
                     {projects?.map((p) => (
                       <option key={p.id} value={p.id}>
