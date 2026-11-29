@@ -22,6 +22,7 @@ export default function HowItWorksPage() {
   const { user } = useCloud();
   const [activeTab, setActiveTab] = useState("javascript");
   const [copiedSnippet, setCopiedSnippet] = useState(false);
+  const API_URL = import.meta.env.VITE_API_URL || "https://cloudoo-api.oddsteal.tech";
 
   const snippets = {
     javascript: `// Upload from React / Next.js / Browser JavaScript
@@ -29,7 +30,7 @@ const uploadFile = async (fileInput) => {
   const formData = new FormData();
   formData.append("file", fileInput.files[0]);
 
-  const response = await fetch("http://localhost:5000/v1/files/upload", {
+  const response = await fetch("${API_URL}/v1/files/upload", {
     method: "POST",
     headers: {
       "x-api-key": "pk_live_your_actual_key_here",
@@ -44,7 +45,7 @@ const uploadFile = async (fileInput) => {
 };`,
 
     curl: `# 1-line cURL test directly from your terminal
-curl -X POST "http://localhost:5000/v1/files/upload" \\
+curl -X POST "${API_URL}/v1/files/upload" \\
   -H "x-api-key: pk_live_your_actual_key_here" \\
   -F "file=@/path/to/your/image.png"
 
@@ -60,7 +61,7 @@ async function sendToCloudoo(filePath) {
   const form = new FormData();
   form.append("file", fs.createReadStream(filePath));
 
-  const response = await axios.post("http://localhost:5000/v1/files/upload", form, {
+  const response = await axios.post("${API_URL}/v1/files/upload", form, {
     headers: {
       ...form.getHeaders(),
       "x-api-key": process.env.CLOUDOO_API_KEY,
@@ -75,7 +76,7 @@ async function sendToCloudoo(filePath) {
 import requests
 
 def upload_asset(file_path):
-    url = "http://localhost:5000/v1/files/upload"
+    url = "${API_URL}/v1/files/upload"
     headers = {
         "x-api-key": "pk_live_your_actual_key_here"
     }
@@ -89,7 +90,7 @@ def upload_asset(file_path):
     return data["file"]["url"]`,
 
     html: `<!-- Standard HTML Form directly to Cloudoo -->
-<form action="http://localhost:5000/v1/files/upload" method="POST" enctype="multipart/form-data">
+<form action="${API_URL}/v1/files/upload" method="POST" enctype="multipart/form-data">
   <!-- Note: We recommend JavaScript fetch so you keep your API key secure -->
   <input type="file" name="file" required />
   <button type="submit">Upload File</button>
@@ -325,7 +326,7 @@ def upload_asset(file_path):
               </div>
               <div className="font-mono text-sm text-emerald-400 font-semibold flex items-center gap-2">
                 <span className="bg-emerald-500/20 text-emerald-300 text-xs px-2 py-0.5 rounded">POST</span>
-                <span>http://localhost:5000/v1/files/upload</span>
+                <span>${API_URL}/v1/files/upload</span>
               </div>
             </div>
             <div className="text-xs text-zinc-400 font-mono">

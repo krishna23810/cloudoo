@@ -80,10 +80,7 @@ export default function ApiKeysPage() {
   };
 
   // Base API upload endpoint
-  const uploadApiUrl =
-    typeof window !== "undefined"
-      ? `${window.location.origin.replace(":5173", ":5000")}/api/files/upload`
-      : "http://localhost:5000/api/files/upload";
+  const uploadApiUrl = `${import.meta.env.VITE_API_URL || "https://cloudoo-api.oddsteal.tech"}/v1/files/upload`;
 
   return (
     <section className="w-6xl mx-auto px-5 sm:px-8 py-8 sm:py-10 flex-1 space-y-6 mb-30">

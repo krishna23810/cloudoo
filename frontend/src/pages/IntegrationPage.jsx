@@ -16,6 +16,7 @@ import { useCloud } from "../context/CloudContext.jsx";
 export default function IntegrationPage() {
   const { apiKeys } = useCloud();
   const activeKey = apiKeys?.[0]?.key || "pk_live_sample_key_9f8e7d6c";
+  const API_URL = import.meta.env.VITE_API_URL || "https://cloudoo-api.oddsteal.tech";
 
   const [searchQuery, setSearchQuery] = useState("");
   const [selectedCategory, setSelectedCategory] = useState("all");
@@ -68,7 +69,7 @@ export default function IntegrationPage() {
     "createdAt": "2026-11-29T10:15:30.000Z"
   }
 }`,
-      curlExample: `curl -X POST "http://localhost:5000/v1/files/upload" \\
+      curlExample: `curl -X POST "${API_URL}/v1/files/upload" \\
   -H "x-api-key: ${activeKey}" \\
   -F "file=@/path/to/hero-cover.png"`,
     },
@@ -109,7 +110,7 @@ export default function IntegrationPage() {
     }
   ]
 }`,
-      curlExample: `curl -X POST "http://localhost:5000/v1/files/upload-multiple" \\
+      curlExample: `curl -X POST "${API_URL}/v1/files/upload-multiple" \\
   -H "x-api-key: ${activeKey}" \\
   -F "files=@photo1.jpg" \\
   -F "files=@photo2.jpg"`,
@@ -149,7 +150,7 @@ export default function IntegrationPage() {
     "total": 1
   }
 }`,
-      curlExample: `curl -X GET "http://localhost:5000/api/files?projectId=your_project_id" \\
+      curlExample: `curl -X GET "${API_URL}/api/files?projectId=your_project_id" \\
   -H "Authorization: Bearer <your_jwt_token>"`,
     },
 
@@ -178,7 +179,7 @@ export default function IntegrationPage() {
     "createdAt": "2026-11-29T09:12:00.000Z"
   }
 }`,
-      curlExample: `curl -X GET "http://localhost:5000/api/files/cm7b4x8y10000a89d12345678" \\
+      curlExample: `curl -X GET "${API_URL}/api/files/cm7b4x8y10000a89d12345678" \\
   -H "Authorization: Bearer <your_jwt_token>"`,
     },
 
@@ -200,7 +201,7 @@ export default function IntegrationPage() {
   "message": "File deleted successfully",
   "deletedId": "cm7b4x8y10000a89d12345678"
 }`,
-      curlExample: `curl -X DELETE "http://localhost:5000/api/files/cm7b4x8y10000a89d12345678" \\
+      curlExample: `curl -X DELETE "${API_URL}/api/files/cm7b4x8y10000a89d12345678" \\
   -H "Authorization: Bearer <your_jwt_token>"`,
     },
 
@@ -228,7 +229,7 @@ export default function IntegrationPage() {
   "publicCdnUrl": "https://pub-xxxxxx.r2.dev/podcast.mp4",
   "expiresAt": "2026-11-29T10:30:00.000Z"
 }`,
-      curlExample: `curl -X POST "http://localhost:5000/v1/files/signed-upload-url" \\
+      curlExample: `curl -X POST "${API_URL}/v1/files/signed-upload-url" \\
   -H "x-api-key: ${activeKey}" \\
   -H "Content-Type: application/json" \\
   -d '{"filename": "podcast.mp4", "mimeType": "video/mp4"}'`,
@@ -260,7 +261,7 @@ export default function IntegrationPage() {
     }
   }
 ]`,
-      curlExample: `curl -X GET "http://localhost:5000/api/projects" \\
+      curlExample: `curl -X GET "${API_URL}/api/projects" \\
   -H "Authorization: Bearer <your_jwt_token>"`,
     },
 
@@ -285,7 +286,7 @@ export default function IntegrationPage() {
   "description": "Staging assets for iOS & Android",
   "createdAt": "2026-11-29T10:20:00.000Z"
 }`,
-      curlExample: `curl -X POST "http://localhost:5000/api/projects" \\
+      curlExample: `curl -X POST "${API_URL}/api/projects" \\
   -H "Authorization: Bearer <your_jwt_token>" \\
   -H "Content-Type: application/json" \\
   -d '{"name": "Mobile App Staging"}'`,
@@ -314,7 +315,7 @@ export default function IntegrationPage() {
     "createdAt": "2026-11-29T05:00:00.000Z"
   }
 ]`,
-      curlExample: `curl -X GET "http://localhost:5000/api/keys?projectId=proj_cm7890a" \\
+      curlExample: `curl -X GET "${API_URL}/api/keys?projectId=proj_cm7890a" \\
   -H "Authorization: Bearer <your_jwt_token>"`,
     },
 
@@ -340,7 +341,7 @@ export default function IntegrationPage() {
   "projectId": "proj_cm7890a",
   "createdAt": "2026-11-29T10:25:00.000Z"
 }`,
-      curlExample: `curl -X POST "http://localhost:5000/api/keys" \\
+      curlExample: `curl -X POST "${API_URL}/api/keys" \\
   -H "Authorization: Bearer <your_jwt_token>" \\
   -H "Content-Type: application/json" \\
   -d '{"projectId": "proj_cm7890a", "name": "Server Uploader"}'`,
@@ -363,7 +364,7 @@ export default function IntegrationPage() {
       responseBody: `{
   "message": "API key revoked successfully"
 }`,
-      curlExample: `curl -X DELETE "http://localhost:5000/api/keys/key_cm7189a" \\
+      curlExample: `curl -X DELETE "${API_URL}/api/keys/key_cm7189a" \\
   -H "Authorization: Bearer <your_jwt_token>"`,
     },
 
@@ -385,7 +386,7 @@ export default function IntegrationPage() {
   "totalKeys": 5,
   "storageProvider": "Cloudflare R2"
 }`,
-      curlExample: `curl -X GET "http://localhost:5000/api/files/stats" \\
+      curlExample: `curl -X GET "${API_URL}/api/files/stats" \\
   -H "Authorization: Bearer <your_jwt_token>"`,
     },
 
@@ -405,7 +406,7 @@ export default function IntegrationPage() {
   "storageProvider": "Cloudflare R2",
   "timestamp": "2026-11-29T10:30:00.000Z"
 }`,
-      curlExample: `curl -X GET "http://localhost:5000/health"`,
+      curlExample: `curl -X GET "${API_URL}/health"`,
     },
   ];
 
@@ -448,7 +449,7 @@ export default function IntegrationPage() {
                 <span className="w-2 h-2 rounded-full bg-emerald-500" />
                 <span>Base URL:</span>
                 <code className="font-mono bg-zinc-100 px-1.5 py-0.5 rounded text-zinc-900 font-semibold">
-                  http://localhost:5000
+                  ${API_URL}
                 </code>
               </div>
             </div>
