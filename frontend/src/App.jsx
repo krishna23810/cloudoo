@@ -3,6 +3,7 @@ import { Routes, Route } from "react-router";
 import { CloudProvider } from "./context/CloudContext.jsx";
 import Header from "./components/layout/Header.jsx";
 import Footer from "./components/layout/Footer.jsx";
+import ScrollToTop from "./components/common/ScrollToTop.jsx";
 import HomePage from "./pages/HomePage.jsx";
 import ApiKeysPage from "./pages/ApiKeysPage.jsx";
 import FilesPage from "./pages/FilesPage.jsx";
@@ -13,6 +14,9 @@ import RegisterPage from "./pages/RegisterPage.jsx";
 export default function App() {
   return (
     <CloudProvider>
+      {/* Reset scroll on route change */}
+      <ScrollToTop />
+
       <div className="min-h-screen flex flex-col bg-white text-zinc-900 font-sans">
         {/* Navigation Header */}
         <Header />
