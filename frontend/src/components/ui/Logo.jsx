@@ -28,7 +28,7 @@ export default function Logo({ footer = false, dark = false }) {
 
   return (
     <Link to="/" className="flex items-center gap-2.5 group" aria-label="Cloudoo home">
-      <div className="relative h-8 w-7 shrink-0">
+      <div className="relative h-8 w-8 shrink-0">
         <img
           className="h-full w-full object-contain"
           src="/brand-symbol.svg"
