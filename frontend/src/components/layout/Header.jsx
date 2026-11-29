@@ -12,7 +12,7 @@ const navigation = [
 export default function Header() {
   const [menuOpen, setMenuOpen] = useState(false)
   const closeMenu = () => setMenuOpen(false)
-  const { user, logout, setAuthModal, stats } = useCloud();
+  const { user, logout } = useCloud();
 
   return (
     <header className="sticky top-0 z-50 w-full border-b border-ink/10 bg-[#EEEAFB] transition-all duration-200">
@@ -46,6 +46,12 @@ export default function Header() {
           <div className="flex items-center gap-2.5">
             {user ? (
               <div className="flex items-center gap-2.5">
+                <Link
+                  to="/keys"
+                  className="inline-flex items-center gap-1.5 rounded-full bg-ink px-3.5 py-1.5 text-xs font-semibold text-white transition-all duration-200 hover:bg-zinc-800"
+                >
+                  API Keys →
+                </Link>
                 <span className="text-xs font-medium text-zinc-600 hidden sm:inline-block">
                   {user.name || user.email}
                 </span>
@@ -58,18 +64,18 @@ export default function Header() {
               </div>
             ) : (
               <div className="flex items-center gap-2">
-                <button
-                  onClick={() => setAuthModal("login")}
-                  className="bg-transparent hover:bg-white text-zinc-800 border border-zinc-300 rounded-full px-3.5 py-1.5 text-xs font-medium transition-all cursor-pointer"
+                <Link
+                  to="/login"
+                  className="bg-transparent hover:bg-white text-zinc-800 border border-zinc-300 rounded-full px-3.5 py-1.5 text-xs font-medium transition-all"
                 >
                   Sign in
-                </button>
-                <button
-                  onClick={() => setAuthModal("register")}
+                </Link>
+                <Link
+                  to="/register"
                   className="inline-flex items-center gap-2 rounded-full bg-ink px-4.5 py-2 text-xs font-semibold text-white transition-all duration-200 hover:bg-mint hover:text-ink hover:shadow-md hover:shadow-mint/20"
                 >
                   Get API Key →
-                </button>
+                </Link>
               </div>
             )}
           </div>
@@ -128,15 +134,41 @@ export default function Header() {
                 {label}
               </NavLink>
             ))}
-            <div className="pt-2">
-              <Link
-                to="/products"
-                onClick={closeMenu}
-                className="flex w-full items-center justify-center gap-2 rounded-full bg-ink py-3 text-sm font-semibold text-white transition-colors hover:bg-mint hover:text-ink"
-              >
-                <span>Explore products</span>
-                <span aria-hidden="true">→</span>
-              </Link>
+            <div className="pt-2 border-t border-zinc-200/60 flex flex-col gap-2">
+              {user ? (
+                <>
+                  <Link
+                    to="/keys"
+                    onClick={closeMenu}
+                    className="flex w-full items-center justify-center gap-2 rounded-full bg-ink py-2.5 text-sm font-semibold text-white"
+                  >
+                    Manage API Keys →
+                  </Link>
+                  <button
+                    onClick={() => { logout(); closeMenu(); }}
+                    className="w-full text-center py-2 text-xs text-zinc-600 hover:text-zinc-950 cursor-pointer"
+                  >
+                    Sign out ({user.name || user.email})
+                  </button>
+                </>
+              ) : (
+                <>
+                  <Link
+                    to="/register"
+                    onClick={closeMenu}
+                    className="flex w-full items-center justify-center gap-2 rounded-full bg-ink py-2.5 text-sm font-semibold text-white"
+                  >
+                    Get API Key →
+                  </Link>
+                  <Link
+                    to="/login"
+                    onClick={closeMenu}
+                    className="w-full text-center py-2 text-xs font-medium text-zinc-700 hover:text-zinc-950"
+                  >
+                    Sign in
+                  </Link>
+                </>
+              )}
             </div>
           </div>
         </nav>

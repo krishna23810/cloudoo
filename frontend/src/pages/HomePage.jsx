@@ -16,7 +16,6 @@ export default function HomePage() {
     isUploading,
     uploadMessage,
     uploadFile,
-    setAuthModal,
   } = useCloud();
 
   const [newProjectName, setNewProjectName] = useState("");
@@ -74,18 +73,18 @@ export default function HomePage() {
                 </>
               ) : (
                 <>
-                  <button
-                    onClick={() => setAuthModal("register")}
-                    className="bg-zinc-950 hover:bg-zinc-800 text-white rounded-full px-5 py-2.5 text-xs font-medium transition-all shadow-xs cursor-pointer inline-flex items-center gap-2"
+                  <Link
+                    to="/register"
+                    className="bg-zinc-950 hover:bg-zinc-800 text-white rounded-full px-5 py-2.5 text-xs font-medium transition-all shadow-xs inline-flex items-center gap-2"
                   >
                     Get API key →
-                  </button>
-                  <button
-                    onClick={() => setAuthModal("login")}
-                    className="rounded-full border border-zinc-300 bg-white px-4 py-2.5 text-xs font-medium text-zinc-800 hover:bg-zinc-50 transition-colors cursor-pointer"
+                  </Link>
+                  <Link
+                    to="/login"
+                    className="rounded-full border border-zinc-300 bg-white px-4 py-2.5 text-xs font-medium text-zinc-800 hover:bg-zinc-50 transition-colors"
                   >
                     Sign in
-                  </button>
+                  </Link>
                 </>
               )}
             </div>
@@ -327,15 +326,15 @@ export default function HomePage() {
               </li>
             </ul>
 
-            <button
-              onClick={() => setAuthModal("register")}
-              className="group bg-zinc-950 hover:bg-zinc-800 text-white rounded-full pl-5 pr-4 py-3 text-sm font-medium transition-all shadow-lg shadow-zinc-950/10 cursor-pointer inline-flex items-center gap-2"
+            <Link
+              to={user ? "/keys" : "/register"}
+              className="group bg-zinc-950 hover:bg-zinc-800 text-white rounded-full pl-5 pr-4 py-3 text-sm font-medium transition-all shadow-lg shadow-zinc-950/10 inline-flex items-center gap-2"
             >
               Get your API key
               <span className="transition-transform group-hover:translate-x-0.5">
                 →
               </span>
-            </button>
+            </Link>
           </div>
 
           <div className="bg-zinc-950 rounded-3xl p-6 sm:p-7 text-zinc-100 shadow-xl shadow-zinc-950/10 overflow-hidden">
@@ -680,15 +679,15 @@ export default function HomePage() {
                   </span>
                 </Link>
               ) : (
-                <button
-                  onClick={() => setAuthModal("register")}
-                  className="group bg-white text-zinc-950 rounded-full pl-5 pr-4 py-3 text-sm font-semibold transition-all hover:bg-zinc-100 cursor-pointer inline-flex items-center gap-2"
+                <Link
+                  to="/register"
+                  className="group bg-white text-zinc-950 rounded-full pl-5 pr-4 py-3 text-sm font-semibold transition-all hover:bg-zinc-100 inline-flex items-center gap-2"
                 >
                   Create free account
                   <span className="transition-transform group-hover:translate-x-0.5">
                     →
                   </span>
-                </button>
+                </Link>
               )}
 
               <Link

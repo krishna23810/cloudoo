@@ -3,11 +3,12 @@ import { Routes, Route } from "react-router";
 import { CloudProvider } from "./context/CloudContext.jsx";
 import Header from "./components/layout/Header.jsx";
 import Footer from "./components/layout/Footer.jsx";
-import AuthModal from "./components/auth/AuthModal.jsx";
 import HomePage from "./pages/HomePage.jsx";
 import ApiKeysPage from "./pages/ApiKeysPage.jsx";
 import FilesPage from "./pages/FilesPage.jsx";
 import IntegrationPage from "./pages/IntegrationPage.jsx";
+import LoginPage from "./pages/LoginPage.jsx";
+import RegisterPage from "./pages/RegisterPage.jsx";
 
 export default function App() {
   return (
@@ -20,6 +21,8 @@ export default function App() {
         <main className="flex-1 flex flex-col">
           <Routes>
             <Route path="/" element={<HomePage />} />
+            <Route path="/login" element={<LoginPage />} />
+            <Route path="/register" element={<RegisterPage />} />
             <Route path="/keys" element={<ApiKeysPage />} />
             <Route path="/files" element={<FilesPage />} />
             <Route path="/integration" element={<IntegrationPage />} />
@@ -28,9 +31,6 @@ export default function App() {
 
         {/* Global Footer */}
         <Footer />
-
-        {/* Authentication Modal */}
-        <AuthModal />
       </div>
     </CloudProvider>
   );
