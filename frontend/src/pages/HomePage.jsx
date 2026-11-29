@@ -36,169 +36,108 @@ export default function HomePage() {
   return (
     <div className="flex-1 bg-white text-zinc-950">
       {/* HERO */}
-      <section className="relative overflow-hidden">
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-x-0 -top-48 -z-10 h-[620px] opacity-80"
-        >
-          <div className="absolute left-1/2 top-0 -translate-x-1/2 w-[820px] h-[480px] rounded-full bg-gradient-to-r from-indigo-200/45 via-violet-200/30 to-emerald-200/40 blur-3xl" />
-          <div className="absolute right-10 top-32 w-72 h-72 rounded-full bg-indigo-100/50 blur-3xl" />
+      <section className="max-w-[1060px] mx-auto px-6 pt-14 pb-12">
+        {/* Eyebrow */}
+        <div className="flex items-center gap-3 mb-10 text-[11px] font-medium tracking-[0.18em] uppercase text-zinc-500">
+          <span className="w-6 h-px bg-zinc-300" />
+          <span>DEVELOPER STORAGE, BY ODDSTEAL</span>
         </div>
 
-        <div className="max-w-[1160px] mx-auto px-5 sm:px-6 pt-16 pb-20">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
-            {/* Left */}
-            <div className="lg:col-span-7">
-              <div className="inline-flex items-center gap-2 rounded-full border border-indigo-100 bg-white/70 backdrop-blur px-3 py-1.5 mb-7 shadow-xs">
-                <span className="w-1.5 h-1.5 rounded-full bg-[#00df89] animate-pulse" />
-                <span className="text-[11px] font-medium text-zinc-700">
-                  {storageProvider} gateway is operational
-                </span>
-              </div>
+        {/* 2-Column Hero */}
+        <div className="grid grid-cols-1 md:grid-cols-12 gap-8 md:gap-12 items-center mb-16">
+          {/* Left: Clean Heading & Value Prop */}
+          <div className="md:col-span-7">
+            <h1 className="text-4xl sm:text-[48px] font-bold tracking-tight text-zinc-950 leading-[1.12] mb-5">
+              Cloud storage for developers,
+              <span className="text-[#4338ca] block mt-1">made simple.</span>
+            </h1>
 
-              <h1 className="text-4xl sm:text-5xl lg:text-[60px] font-bold tracking-[-0.035em] leading-[1.04] mb-6">
-                Cloud storage for developers,
-                <span className="block mt-2 bg-gradient-to-r from-indigo-700 via-violet-700 to-indigo-500 bg-clip-text text-transparent">
-                  without the infrastructure headache.
-                </span>
-              </h1>
+            <p className="text-base text-zinc-600 leading-relaxed max-w-lg mb-8">
+              Upload files through one REST endpoint with zero setup. Backed by Cloudflare R2 with global edge delivery and $0 egress fees.
+            </p>
 
-              <p className="text-base sm:text-lg text-zinc-600 leading-relaxed max-w-xl mb-9">
-                Cloudoo removes the setup work behind modern file storage.
-                Create a workspace, generate a public key, upload through one
-                REST endpoint, and serve files globally through permanent CDN
-                URLs—without managing buckets, IAM policies, or CORS rules.
-              </p>
-
-              <div className="flex flex-wrap items-center gap-3 mb-10">
-                {user ? (
-                  <>
-                    <Link
-                      to="/keys"
-                      className="group bg-zinc-950 hover:bg-zinc-800 text-white rounded-full pl-5 pr-4 py-3 text-sm font-medium transition-all shadow-lg shadow-zinc-950/10 inline-flex items-center gap-2"
-                    >
-                      Manage API keys
-                      <span className="transition-transform group-hover:translate-x-0.5">
-                        →
-                      </span>
-                    </Link>
-
-                    <Link
-                      to="/files"
-                      className="rounded-full border border-zinc-300 bg-white/80 backdrop-blur px-5 py-3 text-sm font-medium text-zinc-800 hover:bg-white hover:border-zinc-400 transition-colors"
-                    >
-                      Browse files
-                    </Link>
-                  </>
-                ) : (
-                  <>
-                    <button
-                      onClick={() => setAuthModal("register")}
-                      className="group bg-zinc-950 hover:bg-zinc-800 text-white rounded-full pl-5 pr-4 py-3 text-sm font-medium transition-all shadow-lg shadow-zinc-950/10 cursor-pointer inline-flex items-center gap-2"
-                    >
-                      Create developer account
-                      <span className="transition-transform group-hover:translate-x-0.5">
-                        →
-                      </span>
-                    </button>
-
-                    <button
-                      onClick={() => setAuthModal("login")}
-                      className="rounded-full border border-zinc-300 bg-white/80 backdrop-blur px-5 py-3 text-sm font-medium text-zinc-800 hover:bg-white hover:border-zinc-400 transition-colors cursor-pointer"
-                    >
-                      Sign in
-                    </button>
-                  </>
-                )}
-              </div>
-
-              <div className="flex flex-wrap items-center gap-x-7 gap-y-3 text-xs text-zinc-500">
-                <span className="flex items-center gap-2">
-                  <span className="w-2 h-2 rounded-full bg-[#00df89]" />
-                  Zero-egress Cloudflare R2 storage
-                </span>
-
-                <span className="flex items-center gap-2">
-                  <span className="w-2 h-2 rounded-full bg-[#4338ca]" />
-                  One API key per application
-                </span>
-
-                <span className="flex items-center gap-2">
-                  <span className="w-2 h-2 rounded-full bg-amber-500" />
-                  Permanent public CDN URLs
-                </span>
-              </div>
+            <div className="flex items-center gap-3">
+              {user ? (
+                <>
+                  <Link
+                    to="/keys"
+                    className="bg-zinc-950 hover:bg-zinc-800 text-white rounded-full px-5 py-2.5 text-xs font-medium transition-all shadow-xs inline-flex items-center gap-2"
+                  >
+                    Manage API keys →
+                  </Link>
+                  <Link
+                    to="/files"
+                    className="rounded-full border border-zinc-300 bg-white px-4 py-2.5 text-xs font-medium text-zinc-800 hover:bg-zinc-50 transition-colors"
+                  >
+                    Browse files
+                  </Link>
+                </>
+              ) : (
+                <>
+                  <button
+                    onClick={() => setAuthModal("register")}
+                    className="bg-zinc-950 hover:bg-zinc-800 text-white rounded-full px-5 py-2.5 text-xs font-medium transition-all shadow-xs cursor-pointer inline-flex items-center gap-2"
+                  >
+                    Get API key →
+                  </button>
+                  <button
+                    onClick={() => setAuthModal("login")}
+                    className="rounded-full border border-zinc-300 bg-white px-4 py-2.5 text-xs font-medium text-zinc-800 hover:bg-zinc-50 transition-colors cursor-pointer"
+                  >
+                    Sign in
+                  </button>
+                </>
+              )}
             </div>
 
-            {/* Right */}
-            <div className="lg:col-span-5">
-              <div className="relative">
-                <div className="absolute -inset-3 rounded-[30px] bg-gradient-to-br from-indigo-200/50 via-white/0 to-emerald-200/40 blur-xl opacity-70" />
+            <div className="flex flex-wrap items-center gap-6 text-xs text-zinc-500 mt-10">
+              <span className="flex items-center gap-2">
+                <span className="w-2 h-2 rounded-full bg-[#00df89]" />
+                $0 egress fees
+              </span>
+              <span className="flex items-center gap-2">
+                <span className="w-2 h-2 rounded-full bg-[#4338ca]" />
+                1-line integration
+              </span>
+              <span className="flex items-center gap-2">
+                <span className="w-2 h-2 rounded-full bg-amber-500" />
+                Permanent CDN URLs
+              </span>
+            </div>
+          </div>
 
-                <div className="relative bg-white/85 backdrop-blur border border-indigo-100 rounded-[26px] p-6 sm:p-7 shadow-xl shadow-indigo-950/5">
-                  <div className="flex items-center justify-between mb-6">
-                    <span className="text-[10px] font-bold tracking-[0.16em] text-[#4338ca] uppercase">
-                      Storage gateway engine
-                    </span>
+          {/* Right: Clean, Lightweight Engine Card */}
+          <div className="md:col-span-5 md:pt-1">
+            <div className="bg-[#f7f6ff] border border-indigo-100 rounded-3xl p-7 shadow-xs">
+              <div className="flex items-center justify-between mb-5">
+                <span className="text-[11px] font-bold tracking-wider uppercase text-[#4338ca]">
+                  Cloudflare R2 Engine
+                </span>
+                <span className="inline-flex items-center gap-1.5 text-xs font-medium text-emerald-800 bg-emerald-100/70 px-2.5 py-0.5 rounded-full">
+                  <span className="w-1.5 h-1.5 rounded-full bg-[#00df89] animate-pulse" />
+                  Live
+                </span>
+              </div>
 
-                    <span className="text-[11px] font-medium px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-100 flex items-center gap-1.5">
-                      <span className="w-1.5 h-1.5 rounded-full bg-[#00df89] animate-pulse" />
-                      Operational
-                    </span>
-                  </div>
+              {/* Endpoint Box */}
+              <div className="bg-white border border-indigo-100 rounded-2xl p-4 mb-4">
+                <div className="text-[10px] font-medium text-zinc-400 uppercase tracking-wider mb-1">
+                  Upload Endpoint
+                </div>
+                <code className="text-xs font-mono font-medium text-zinc-800">
+                  POST /v1/files/upload
+                </code>
+              </div>
 
-                  <div className="rounded-2xl bg-gradient-to-br from-zinc-950 to-zinc-800 p-5 text-white mb-6">
-                    <div className="flex items-center justify-between">
-                      <div>
-                        <div className="text-[11px] uppercase tracking-widest text-white/50 mb-1">
-                          Active provider
-                        </div>
-                        <div className="text-lg font-semibold">
-                          {storageProvider}
-                        </div>
-                      </div>
-
-                      <div className="w-11 h-11 rounded-xl bg-white/10 border border-white/10 flex items-center justify-center">
-                        <span className="text-lg">☁️</span>
-                      </div>
-                    </div>
-
-                    <p className="mt-4 text-xs leading-relaxed text-white/60">
-                      Your uploads are stored across Cloudflare’s global edge
-                      network and delivered through fast, permanent public
-                      URLs.
-                    </p>
-                  </div>
-
-                  <div className="grid grid-cols-2 gap-3 mb-4">
-                    <div className="bg-zinc-50/80 p-4 rounded-2xl border border-zinc-100">
-                      <div className="text-[11px] font-medium text-zinc-500 mb-1">
-                        Storage used
-                      </div>
-                      <div className="text-2xl font-bold tracking-tight">
-                        {user ? `${stats?.totalMB ?? 0} MB` : "0 MB"}
-                      </div>
-                    </div>
-
-                    <div className="bg-zinc-50/80 p-4 rounded-2xl border border-zinc-100">
-                      <div className="text-[11px] font-medium text-zinc-500 mb-1">
-                        Total assets
-                      </div>
-                      <div className="text-2xl font-bold tracking-tight">
-                        {user ? stats?.totalFiles ?? 0 : 0}
-                      </div>
-                    </div>
-                  </div>
-
-                  <div className="rounded-2xl border border-zinc-100 bg-zinc-50/70 p-4">
-                    <div className="text-[11px] font-medium text-zinc-500 mb-2">
-                      Upload endpoint
-                    </div>
-
-                    <code className="block text-[11px] font-mono text-zinc-700 break-all">
-                      POST /v1/files/upload
-                    </code>
-                  </div>
+              {/* Stats Tiles */}
+              <div className="grid grid-cols-2 gap-3">
+                <div className="bg-white border border-indigo-100 rounded-2xl p-4">
+                  <div className="text-[11px] text-zinc-500 mb-0.5">Bandwidth</div>
+                  <div className="text-lg font-bold text-zinc-950">$0 Egress</div>
+                </div>
+                <div className="bg-white border border-indigo-100 rounded-2xl p-4">
+                  <div className="text-[11px] text-zinc-500 mb-0.5">CDN Delivery</div>
+                  <div className="text-lg font-bold text-[#4338ca]">Global Edge</div>
                 </div>
               </div>
             </div>
@@ -839,8 +778,8 @@ function ConsoleMetric({
 
         <div
           className={`w-9 h-9 rounded-xl flex items-center justify-center text-sm ${highlight
-              ? "bg-indigo-50 border border-indigo-100"
-              : "bg-zinc-50 border border-zinc-100"
+            ? "bg-indigo-50 border border-indigo-100"
+            : "bg-zinc-50 border border-zinc-100"
             }`}
         >
           {icon}
