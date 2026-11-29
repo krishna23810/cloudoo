@@ -29,7 +29,7 @@ export default function DashboardPage({
   onCopySnippet,
 }) {
   return (
-    <section className="max-w-7xl mx-auto px-6 pb-20">
+    <section className="max-w-[1060px] mx-auto px-6 pb-20 pt-4">
       <WorkspaceBar
         projects={projects}
         selectedProjectId={selectedProjectId}
