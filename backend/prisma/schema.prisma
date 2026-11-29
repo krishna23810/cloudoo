@@ -1,0 +1,61 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id        String    @id @default(uuid())
+  email     String    @unique
+  password  String
+  name      String?
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @updatedAt
+
+  projects  Project[]
+  apiKeys   ApiKey[]
+  files     FileRecord[]
+}
+
+model Project {
+  id          String    @id @default(uuid())
+  name        String
+  description String?
+  userId      String
+  user        User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+
+  apiKeys     ApiKey[]
+  files       FileRecord[]
+}
+
+model ApiKey {
+  id          String    @id @default(uuid())
+  name        String    @default("Default Key")
+  key         String    @unique // e.g. pk_live_384729487293847
+  userId      String
+  user        User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  projectId   String
+  project     Project   @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  createdAt   DateTime  @default(now())
+  lastUsedAt  DateTime?
+}
+
+model FileRecord {
+  id           String   @id @default(uuid())
+  name         String   // Generated unique stored name
+  originalName String   // Original client filename
+  mimeType     String
+  size         Int      // Size in bytes
+  url          String   // Public accessible URL
+  r2Key        String   // Cloudflare R2 object key
+  projectId    String
+  project      Project  @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  userId       String
+  user         User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  createdAt    DateTime @default(now())
+}
