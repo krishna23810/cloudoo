@@ -34,6 +34,7 @@ export const uploadFile = async (req, res) => {
       fileName: req.file.originalname,
       mimeType: req.file.mimetype,
       buffer: req.file.buffer,
+      userId,
       projectId,
     });
 

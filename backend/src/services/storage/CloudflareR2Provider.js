@@ -28,8 +28,20 @@ export class CloudflareR2Provider {
     });
   }
 
-  async upload({ fileName, mimeType, buffer, projectId }) {
-    const key = `${projectId}/${Date.now()}-${fileName.replace(/\s+/g, "_")}`;
+  async upload({ fileName, mimeType, buffer, userId, projectId }) {
+    const safeName = `${Date.now()}-${fileName.replace(/\s+/g, "_")}`;
+
+    // Root folder per user, with project/workspace folders nested inside
+    let key;
+    if (userId && projectId) {
+      key = `${userId}/${projectId}/${safeName}`;
+    } else if (userId) {
+      key = `${userId}/${safeName}`;
+    } else if (projectId) {
+      key = `${projectId}/${safeName}`;
+    } else {
+      key = safeName;
+    }
 
     await this.s3.send(
       new PutObjectCommand({
