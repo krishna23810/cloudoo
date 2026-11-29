@@ -36,7 +36,7 @@ export default function HomePage() {
   return (
     <div className="flex-1 bg-white text-zinc-950">
       {/* HERO */}
-      <section className="max-w-[1060px] mx-auto px-6 pt-14 pb-12">
+      <section className="max-w-6xl mx-auto px-6 pt-26 pb-18">
         {/* Eyebrow */}
         <div className="flex items-center gap-3 mb-10 text-[11px] font-medium tracking-[0.18em] uppercase text-zinc-500">
           <span className="w-6 h-px bg-zinc-300" />
@@ -44,7 +44,7 @@ export default function HomePage() {
         </div>
 
         {/* 2-Column Hero */}
-        <div className="grid grid-cols-1 md:grid-cols-12 gap-8 md:gap-12 items-center mb-16">
+        <div className="grid grid-cols-1 md:grid-cols-12 gap-8 md:gap-12 items-center mb-16 max-w-[1060px]">
           {/* Left: Clean Heading & Value Prop */}
           <div className="md:col-span-7">
             <h1 className="text-4xl sm:text-[48px] font-bold tracking-tight text-zinc-950 leading-[1.12] mb-5">
@@ -53,7 +53,7 @@ export default function HomePage() {
             </h1>
 
             <p className="text-base text-zinc-600 leading-relaxed max-w-lg mb-8">
-              Upload files through one REST endpoint with zero setup. Backed by Cloudflare R2 with global edge delivery and $0 egress fees.
+              Upload files through one REST endpoint with zero setup. Backed by Cloudflare R2 with global edge delivery and ₹0 egress fees.
             </p>
 
             <div className="flex items-center gap-3">
@@ -90,10 +90,10 @@ export default function HomePage() {
               )}
             </div>
 
-            <div className="flex flex-wrap items-center gap-6 text-xs text-zinc-500 mt-10">
+            <div className="flex flex-wrap items-center gap-6 text-sm text-zinc-500 mt-10">
               <span className="flex items-center gap-2">
                 <span className="w-2 h-2 rounded-full bg-[#00df89]" />
-                $0 egress fees
+                ₹0 egress fees
               </span>
               <span className="flex items-center gap-2">
                 <span className="w-2 h-2 rounded-full bg-[#4338ca]" />
@@ -108,36 +108,100 @@ export default function HomePage() {
 
           {/* Right: Clean, Lightweight Engine Card */}
           <div className="md:col-span-5 md:pt-1">
-            <div className="bg-[#f7f6ff] border border-indigo-100 rounded-3xl p-7 shadow-xs">
-              <div className="flex items-center justify-between mb-5">
-                <span className="text-[11px] font-bold tracking-wider uppercase text-[#4338ca]">
-                  Cloudflare R2 Engine
-                </span>
-                <span className="inline-flex items-center gap-1.5 text-xs font-medium text-emerald-800 bg-emerald-100/70 px-2.5 py-0.5 rounded-full">
-                  <span className="w-1.5 h-1.5 rounded-full bg-[#00df89] animate-pulse" />
-                  Live
-                </span>
-              </div>
+            <div className="relative group">
+              {/* Soft glow */}
+              <div
+                aria-hidden="true"
+                className="absolute -inset-3 rounded-[32px] bg-gradient-to-br from-indigo-200/50 via-white/0 to-emerald-200/40 blur-xl opacity-70 transition-opacity duration-500 group-hover:opacity-100"
+              />
 
-              {/* Endpoint Box */}
-              <div className="bg-white border border-indigo-100 rounded-2xl p-4 mb-4">
-                <div className="text-[10px] font-medium text-zinc-400 uppercase tracking-wider mb-1">
-                  Upload Endpoint
-                </div>
-                <code className="text-xs font-mono font-medium text-zinc-800">
-                  POST /v1/files/upload
-                </code>
-              </div>
+              <div className="relative bg-white/85 backdrop-blur-xl border border-indigo-100 rounded-[26px] p-6 sm:p-7 shadow-xl shadow-indigo-950/5">
+                {/* Header */}
+                <div className="flex items-start justify-between gap-4 mb-6">
+                  <div>
+                    <span className="block text-sm font-bold tracking-[0.16em] uppercase text-[#4338ca] mb-1">
+                      Storage Gateway Engine
+                    </span>
 
-              {/* Stats Tiles */}
-              <div className="grid grid-cols-2 gap-3">
-                <div className="bg-white border border-indigo-100 rounded-2xl p-4">
-                  <div className="text-[11px] text-zinc-500 mb-0.5">Bandwidth</div>
-                  <div className="text-lg font-bold text-zinc-950">$0 Egress</div>
+                  </div>
+
+                  <span className="inline-flex items-center gap-1.5 text-[11px] font-semibold text-emerald-700 bg-emerald-50 border border-emerald-100 px-2.5 py-1 rounded-full">
+                    <span className="w-1.5 h-1.5 rounded-full bg-[#00df89] animate-pulse" />
+                    Live
+                  </span>
                 </div>
-                <div className="bg-white border border-indigo-100 rounded-2xl p-4">
-                  <div className="text-[11px] text-zinc-500 mb-0.5">CDN Delivery</div>
-                  <div className="text-lg font-bold text-[#4338ca]">Global Edge</div>
+
+                {/* Endpoint */}
+                <div className="relative overflow-hidden bg-gradient-to-br from-zinc-950 to-zinc-800 rounded-2xl p-4 sm:p-5 mb-5 text-white">
+                  <div className="flex items-center justify-between mb-3">
+                    <span className="text-[10px] font-medium uppercase tracking-widest text-white/80">
+                      Upload endpoint
+                    </span>
+
+                    <span className="text-[10px] font-medium text-white/40 font-mono">
+                      REST
+                    </span>
+                  </div>
+
+                  <div className="flex items-center justify-between gap-3">
+                    <code className="text-[13px] font-mono font-medium text-emerald-300 truncate">
+                      POST /v1/files/upload
+                    </code>
+
+                    <button
+                      type="button"
+                      onClick={() =>
+                        navigator.clipboard?.writeText("POST /v1/files/upload")
+                      }
+                      className="shrink-0 rounded-lg border border-white/10 bg-white/5 hover:bg-white/10 px-2.5 py-1.5 text-[10px] font-medium text-white/70 transition-colors cursor-pointer"
+                    >
+                      Copy
+                    </button>
+                  </div>
+
+                </div>
+
+                {/* Metrics */}
+                <div className="grid grid-cols-2 gap-3">
+                  <div className="bg-zinc-50/80 border border-zinc-100 rounded-2xl p-4 transition-colors hover:border-emerald-200">
+                    <div className="flex items-center gap-1.5 mb-1.5">
+                      <span className="w-1.5 h-1.5 rounded-full bg-[#00df89]" />
+                      <span className="text-[10px] font-semibold uppercase tracking-wider text-zinc-500">
+                        Bandwidth
+                      </span>
+                    </div>
+
+                    <div className="text-lg font-bold tracking-tight text-zinc-950">
+                      ₹0 Egress
+                    </div>
+
+                  </div>
+
+                  <div className="bg-zinc-50/80 border border-zinc-100 rounded-2xl p-4 transition-colors hover:border-indigo-200">
+                    <div className="flex items-center gap-1.5 mb-1.5">
+                      <span className="w-1.5 h-1.5 rounded-full bg-[#4338ca]" />
+                      <span className="text-[10px] font-semibold uppercase tracking-wider text-zinc-500">
+                        CDN Delivery
+                      </span>
+                    </div>
+
+                    <div className="text-lg font-bold tracking-tight text-[#4338ca]">
+                      Global Edge
+                    </div>
+
+                  </div>
+                </div>
+
+                {/* Footer */}
+                <div className="mt-5 flex items-center justify-between border-t border-zinc-100 pt-4">
+                  <div className="flex items-center gap-2 text-[13px] text-zinc-500">
+                    <span className="w-1.5 h-1.5 rounded-full bg-[#00df89]" />
+                    Gateway operational
+                  </div>
+
+                  <span className="text-[13px] font-medium text-[#4338ca]">
+                    High durability →
+                  </span>
                 </div>
               </div>
             </div>
@@ -146,8 +210,8 @@ export default function HomePage() {
       </section>
 
       {/* TRUST BAR */}
-      <section className="max-w-[1160px] mx-auto px-5 sm:px-6 pb-16">
-        <div className="border-y border-zinc-100 py-6">
+      <section className="max-w-7xl mx-auto px-5 sm:px-6 pb-16">
+        <div className="border-y border-zinc-300 py-6">
           <div className="grid grid-cols-2 md:grid-cols-4 gap-6 text-center md:text-left">
             <TrustItem
               title="Zero egress"
@@ -196,7 +260,7 @@ export default function HomePage() {
             index="02"
             title="Cloudflare R2 powered"
             description="Global edge storage with zero egress bandwidth charges. Your files stream quickly without surprise download bills."
-            cta="$0 egress fees forever"
+            cta="₹0 egress fees forever"
             accent="amber"
           />
 
