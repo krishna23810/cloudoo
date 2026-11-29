@@ -13,6 +13,19 @@ export default function Header() {
   const closeMenu = () => setMenuOpen(false)
   const { user, logout } = useCloud();
 
+  const publicNav = [
+    { to: '/how-it-works', label: 'How it works' },
+    { to: '/api-docs', label: 'API Docs' },
+  ];
+
+  const loggedInNav = [
+    { to: '/files', label: 'Files & Assets' },
+    { to: '/keys', label: 'API Keys' },
+    { to: '/api-docs', label: 'API Docs' },
+  ];
+
+  const currentNav = user ? loggedInNav : publicNav;
+
   return (
     <header className="sticky top-0 z-50 w-full border-b border-ink/10 bg-[#EEEAFB] transition-all duration-200">
       <div className="mx-auto flex h-13 max-w-7xl items-center justify-between px-6 sm:px-8">
@@ -25,7 +38,7 @@ export default function Header() {
           className="hidden items-center gap-8 min-[901px]:flex"
         >
           <div className="flex items-center gap-7">
-            {navigation.map(({ to, label }) => (
+            {currentNav.map(({ to, label }) => (
               <NavLink
                 key={to}
                 to={to}
@@ -44,19 +57,18 @@ export default function Header() {
           {/* User Auth Actions */}
           <div className="flex items-center gap-2.5">
             {user ? (
-              <div className="flex items-center gap-2.5">
-                <Link
-                  to="/keys"
-                  className="inline-flex items-center gap-1.5 rounded-full bg-ink px-3.5 py-1.5 text-xs font-semibold text-white transition-all duration-200 hover:bg-zinc-800"
-                >
-                  API Keys →
-                </Link>
-                <span className="text-xs font-medium text-zinc-600 hidden sm:inline-block">
-                  {user.name || user.email}
-                </span>
+              <div className="flex items-center gap-3">
+                <div className="flex items-center gap-2 bg-white/70 border border-zinc-200/80 rounded-full pl-1.5 pr-3 py-1 shadow-2xs">
+                  <div className="w-5 h-5 rounded-full bg-indigo-600 text-white font-bold text-[11px] flex items-center justify-center">
+                    {(user.name || user.email || 'U')[0].toUpperCase()}
+                  </div>
+                  <span className="text-xs font-semibold text-zinc-800">
+                    {user.name || user.email}
+                  </span>
+                </div>
                 <button
                   onClick={logout}
-                  className="bg-transparent hover:bg-white text-zinc-800 border border-zinc-300 rounded-full px-3.5 py-1.5 text-xs font-medium transition-all cursor-pointer"
+                  className="bg-transparent hover:bg-white text-zinc-700 hover:text-zinc-950 border border-zinc-300 rounded-full px-3.5 py-1.5 text-xs font-medium transition-all cursor-pointer"
                 >
                   Sign out
                 </button>
@@ -120,7 +132,7 @@ export default function Header() {
           className="border-b border-ink/10 bg-white/95 px-6 py-6 shadow-xl backdrop-blur-lg min-[901px]:hidden"
         >
           <div className="flex flex-col gap-4">
-            {navigation.map(({ to, label }) => (
+            {currentNav.map(({ to, label }) => (
               <NavLink
                 key={to}
                 to={to}
@@ -136,16 +148,9 @@ export default function Header() {
             <div className="pt-2 border-t border-zinc-200/60 flex flex-col gap-2">
               {user ? (
                 <>
-                  <Link
-                    to="/keys"
-                    onClick={closeMenu}
-                    className="flex w-full items-center justify-center gap-2 rounded-full bg-ink py-2.5 text-sm font-semibold text-white"
-                  >
-                    Manage API Keys →
-                  </Link>
                   <button
                     onClick={() => { logout(); closeMenu(); }}
-                    className="w-full text-center py-2 text-xs text-zinc-600 hover:text-zinc-950 cursor-pointer"
+                    className="w-full text-center py-2 text-xs font-semibold text-zinc-600 hover:text-zinc-950 cursor-pointer"
                   >
                     Sign out ({user.name || user.email})
                   </button>
