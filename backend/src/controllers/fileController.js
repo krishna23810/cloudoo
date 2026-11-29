@@ -16,24 +16,49 @@ export const uploadFile = async (req, res) => {
       return res.status(401).json({ error: "Unauthorized user." });
     }
 
-    if (!projectId) {
-      const defaultProject = await prisma.project.findFirst({
-        where: { userId },
-        orderBy: { createdAt: "asc" },
-      });
+    // Fetch user and project records to get clean human-readable folder names
+    const [userRecord, projectRecord] = await Promise.all([
+      prisma.user.findUnique({
+        where: { id: userId },
+        select: { id: true, name: true, email: true },
+      }),
+      projectId
+        ? prisma.project.findUnique({
+            where: { id: projectId },
+            select: { id: true, name: true },
+          })
+        : prisma.project.findFirst({
+            where: { userId },
+            orderBy: { createdAt: "asc" },
+            select: { id: true, name: true },
+          }),
+    ]);
 
-      if (!defaultProject) {
-        return res.status(400).json({ error: "No project found. Please create a project first." });
-      }
-
-      projectId = defaultProject.id;
+    if (!projectRecord) {
+      return res.status(400).json({ error: "No project found. Please create a project first." });
     }
+
+    projectId = projectRecord.id;
+
+    // Clean folder names for S3/R2 storage (e.g. "krishna" and "Default-Project")
+    const sanitizeFolder = (str) => {
+      if (!str) return "default";
+      return str
+        .trim()
+        .replace(/\s+/g, "-")
+        .replace(/[^a-zA-Z0-9_.-]/g, "");
+    };
+
+    const userFolder = sanitizeFolder(userRecord?.name || userRecord?.email?.split("@")[0] || userId);
+    const projectFolder = sanitizeFolder(projectRecord?.name || projectId);
 
     const storageProvider = getStorageProvider();
     const uploadResult = await storageProvider.upload({
       fileName: req.file.originalname,
       mimeType: req.file.mimetype,
       buffer: req.file.buffer,
+      userFolder,
+      projectFolder,
       userId,
       projectId,
     });

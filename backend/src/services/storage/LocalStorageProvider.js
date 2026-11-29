@@ -16,16 +16,18 @@ export class LocalStorageProvider {
     }
   }
 
-  async upload({ fileName, mimeType, buffer, userId, projectId }) {
+  async upload({ fileName, mimeType, buffer, userFolder, projectFolder, userId, projectId }) {
     const safeName = `${Date.now()}-${fileName.replace(/\s+/g, "_")}`;
+    const userDir = userFolder || userId;
+    const projDir = projectFolder || projectId;
 
     let key;
-    if (userId && projectId) {
-      key = `${userId}/${projectId}/${safeName}`;
-    } else if (userId) {
-      key = `${userId}/${safeName}`;
-    } else if (projectId) {
-      key = `${projectId}/${safeName}`;
+    if (userDir && projDir) {
+      key = `${userDir}/${projDir}/${safeName}`;
+    } else if (userDir) {
+      key = `${userDir}/${safeName}`;
+    } else if (projDir) {
+      key = `${projDir}/${safeName}`;
     } else {
       key = safeName;
     }
