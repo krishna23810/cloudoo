@@ -19,6 +19,13 @@ export const requireAuth = async (req, res, next) => {
   }
 };
 
+export const requireAuthOrApiKey = async (req, res, next) => {
+  if (req.headers["x-api-key"] || req.query.apiKey) {
+    return requireApiKey(req, res, next);
+  }
+  return requireAuth(req, res, next);
+};
+
 export const requireApiKey = async (req, res, next) => {
   try {
     const apiKeyHeader = req.headers["x-api-key"] || req.query.apiKey;

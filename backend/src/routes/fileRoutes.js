@@ -1,7 +1,7 @@
 import { Router } from "express";
 import multer from "multer";
 import { uploadFile, listFiles, deleteFile, getStats } from "../controllers/fileController.js";
-import { requireAuth } from "../middleware/auth.js";
+import { requireAuth, requireAuthOrApiKey } from "../middleware/auth.js";
 
 const router = Router();
 const upload = multer({
@@ -11,10 +11,9 @@ const upload = multer({
   },
 });
 
-router.use(requireAuth);
-router.post("/upload", upload.single("file"), uploadFile);
-router.get("/", listFiles);
-router.delete("/:id", deleteFile);
-router.get("/stats", getStats);
+router.post("/upload", requireAuthOrApiKey, upload.single("file"), uploadFile);
+router.get("/", requireAuth, listFiles);
+router.delete("/:id", requireAuth, deleteFile);
+router.get("/stats", requireAuth, getStats);
 
 export default router;
