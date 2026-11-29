@@ -1,5 +1,19 @@
 import React, { useState } from "react";
 import { Link } from "react-router";
+import {
+  Lock,
+  Zap,
+  BarChart2,
+  Key,
+  Folder,
+  Boxes,
+  CloudUpload,
+  Image as ImageIcon,
+  FileText,
+  Video,
+  Sparkles,
+  Check,
+} from "lucide-react";
 import { useCloud } from "../context/CloudContext.jsx";
 
 export default function HomePage() {
@@ -274,19 +288,19 @@ export default function HomePage() {
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-5 mt-5">
           <SmallFeature
-            icon="🔐"
+            icon={Lock}
             title="Scoped public keys"
             description="Issue an isolated public key for every app, client, or environment."
           />
 
           <SmallFeature
-            icon="⚡"
+            icon={Zap}
             title="Instant CDN URLs"
             description="Receive a permanent public file URL immediately after upload."
           />
 
           <SmallFeature
-            icon="📊"
+            icon={BarChart2}
             title="Usage visibility"
             description="Monitor assets and storage consumption from your dashboard."
           />
@@ -305,23 +319,23 @@ export default function HomePage() {
             />
 
             <ul className="space-y-3 text-sm text-zinc-600 mb-8">
-              <li className="flex gap-3">
-                <span className="text-emerald-600">✓</span>
+              <li className="flex items-start gap-3">
+                <Check className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
                 Upload images, documents, audio, and other supported assets
               </li>
 
-              <li className="flex gap-3">
-                <span className="text-emerald-600">✓</span>
+              <li className="flex items-start gap-3">
+                <Check className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
                 Use the same endpoint from frontend, backend, mobile, or scripts
               </li>
 
-              <li className="flex gap-3">
-                <span className="text-emerald-600">✓</span>
+              <li className="flex items-start gap-3">
+                <Check className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
                 Store the returned CDN URL directly in your database
               </li>
 
-              <li className="flex gap-3">
-                <span className="text-emerald-600">✓</span>
+              <li className="flex items-start gap-3">
+                <Check className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
                 Keep separate workspaces for development, staging, and production
               </li>
             </ul>
@@ -447,7 +461,7 @@ export default function HomePage() {
               description="Ready to authenticate uploads from your applications."
               linkLabel="View API keys"
               linkTo="/keys"
-              icon="🔑"
+              icon={Key}
             />
 
             <ConsoleMetric
@@ -456,7 +470,7 @@ export default function HomePage() {
               description="Files currently stored in this workspace."
               linkLabel="Open file manager"
               linkTo="/files"
-              icon="📁"
+              icon={Folder}
             />
 
             <ConsoleMetric
@@ -465,7 +479,7 @@ export default function HomePage() {
               description="Works in cURL, React, Node.js, and Python."
               linkLabel="Get code snippet"
               linkTo="/integration"
-              icon="⚡"
+              icon={Zap}
               highlight
             />
           </div>
@@ -508,7 +522,7 @@ export default function HomePage() {
 
             {uploadMessage && (
               <div className="mt-6 p-4 rounded-2xl bg-emerald-50 border border-emerald-200 text-emerald-900 text-sm font-medium flex items-start gap-2">
-                <span>✓</span>
+                <Check className="w-4 h-4 text-emerald-700 shrink-0 mt-0.5" />
                 <span>{uploadMessage}</span>
               </div>
             )}
@@ -532,7 +546,7 @@ export default function HomePage() {
                 step="Step 01"
                 title="Create a workspace"
                 description="Sign in and create dedicated storage workspaces for each application you build."
-                icon="🧩"
+                icon={Boxes}
               />
 
               <StepCard
@@ -547,7 +561,7 @@ export default function HomePage() {
                     key with one click. No secrets to rotate or expose.
                   </>
                 }
-                icon="🔑"
+                icon={Key}
               />
 
               <StepCard
@@ -562,7 +576,7 @@ export default function HomePage() {
                     from any project. Cloudflare R2 serves your files worldwide.
                   </>
                 }
-                icon="🚀"
+                icon={CloudUpload}
               />
             </div>
           </section>
@@ -577,25 +591,25 @@ export default function HomePage() {
 
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
               <UseCase
-                icon="🖼️"
+                icon={ImageIcon}
                 title="Profile images"
                 description="Let users upload avatars and receive instantly usable image URLs."
               />
 
               <UseCase
-                icon="📄"
+                icon={FileText}
                 title="Documents"
                 description="Store invoices, PDFs, resumes, and application attachments."
               />
 
               <UseCase
-                icon="🎥"
+                icon={Video}
                 title="Media libraries"
                 description="Serve images, audio, and video assets through global CDN URLs."
               />
 
               <UseCase
-                icon="🧠"
+                icon={Sparkles}
                 title="AI applications"
                 description="Persist generated files, exports, and user-uploaded inputs."
               />
@@ -810,11 +824,11 @@ function FeatureCard({ index, title, description, cta, accent }) {
   );
 }
 
-function SmallFeature({ icon, title, description }) {
+function SmallFeature({ icon: Icon, title, description }) {
   return (
     <div className="bg-white border border-zinc-200 rounded-2xl p-5 transition-all hover:border-zinc-300 hover:-translate-y-0.5 hover:shadow-lg hover:shadow-zinc-950/5">
-      <div className="w-10 h-10 rounded-xl bg-zinc-50 border border-zinc-100 flex items-center justify-center mb-4">
-        <span>{icon}</span>
+      <div className="w-10 h-10 rounded-xl bg-zinc-50 border border-zinc-100 flex items-center justify-center mb-4 text-zinc-700">
+        <Icon className="w-5 h-5 text-zinc-700" />
       </div>
 
       <h3 className="text-sm font-semibold mb-1.5">{title}</h3>
@@ -829,7 +843,7 @@ function ConsoleMetric({
   description,
   linkLabel,
   linkTo,
-  icon,
+  icon: Icon,
   highlight = false,
 }) {
   return (
@@ -840,12 +854,12 @@ function ConsoleMetric({
         </div>
 
         <div
-          className={`w-9 h-9 rounded-xl flex items-center justify-center text-sm ${highlight
-            ? "bg-indigo-50 border border-indigo-100"
-            : "bg-zinc-50 border border-zinc-100"
+          className={`w-9 h-9 rounded-xl flex items-center justify-center ${highlight
+            ? "bg-indigo-50 border border-indigo-100 text-indigo-600"
+            : "bg-zinc-50 border border-zinc-100 text-zinc-700"
             }`}
         >
-          {icon}
+          <Icon className="w-4 h-4" />
         </div>
       </div>
 
@@ -873,11 +887,11 @@ function ConsoleMetric({
   );
 }
 
-function StepCard({ step, title, description, icon }) {
+function StepCard({ step, title, description, icon: Icon }) {
   return (
     <div className="p-6 rounded-2xl border border-zinc-200/80 bg-zinc-50/60 transition-all hover:bg-white hover:border-zinc-300 hover:-translate-y-0.5 hover:shadow-lg hover:shadow-zinc-950/5">
-      <div className="w-10 h-10 rounded-xl bg-white border border-zinc-200 flex items-center justify-center mb-5">
-        <span>{icon}</span>
+      <div className="w-10 h-10 rounded-xl bg-white border border-zinc-200 flex items-center justify-center mb-5 text-indigo-600 shadow-xs">
+        <Icon className="w-5 h-5" />
       </div>
 
       <div className="text-[11px] font-bold text-indigo-600 uppercase tracking-widest mb-2">
@@ -891,11 +905,11 @@ function StepCard({ step, title, description, icon }) {
   );
 }
 
-function UseCase({ icon, title, description }) {
+function UseCase({ icon: Icon, title, description }) {
   return (
     <div className="bg-white border border-zinc-200 rounded-2xl p-6 transition-all hover:border-zinc-300 hover:-translate-y-0.5 hover:shadow-lg hover:shadow-zinc-950/5">
-      <div className="w-10 h-10 rounded-xl bg-zinc-50 border border-zinc-100 flex items-center justify-center mb-4">
-        <span>{icon}</span>
+      <div className="w-10 h-10 rounded-xl bg-zinc-50 border border-zinc-100 flex items-center justify-center mb-4 text-zinc-700">
+        <Icon className="w-5 h-5 text-zinc-700" />
       </div>
 
       <h3 className="text-sm font-semibold mb-1.5">{title}</h3>
