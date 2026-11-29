@@ -29,7 +29,8 @@ export class CloudflareR2Provider {
   }
 
   async upload({ fileName, mimeType, buffer, userFolder, projectFolder, userId, projectId }) {
-    const safeName = `${Date.now()}-${fileName.replace(/\s+/g, "_")}`;
+    // Store real file name directly
+    const safeName = fileName.replace(/\s+/g, "_");
     const userDir = userFolder || userId;
     const projDir = projectFolder || projectId;
 

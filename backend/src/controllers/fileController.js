@@ -52,9 +52,30 @@ export const uploadFile = async (req, res) => {
     const userFolder = sanitizeFolder(userRecord?.name || userRecord?.email?.split("@")[0] || userId);
     const projectFolder = sanitizeFolder(projectRecord?.name || projectId);
 
+    // Use real filename (converting whitespace to safe underscores)
+    const rawCleanName = req.file.originalname.replace(/\s+/g, "_");
+    const existingFile = await prisma.fileRecord.findFirst({
+      where: {
+        projectId,
+        name: rawCleanName,
+      },
+    });
+
+    let targetFileName = rawCleanName;
+    if (existingFile) {
+      const extIndex = rawCleanName.lastIndexOf(".");
+      if (extIndex !== -1) {
+        const base = rawCleanName.slice(0, extIndex);
+        const ext = rawCleanName.slice(extIndex);
+        targetFileName = `${base}_${Date.now().toString().slice(-4)}${ext}`;
+      } else {
+        targetFileName = `${rawCleanName}_${Date.now().toString().slice(-4)}`;
+      }
+    }
+
     const storageProvider = getStorageProvider();
     const uploadResult = await storageProvider.upload({
-      fileName: req.file.originalname,
+      fileName: targetFileName,
       mimeType: req.file.mimetype,
       buffer: req.file.buffer,
       userFolder,
