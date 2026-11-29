@@ -451,9 +451,9 @@ export default function FilesPage() {
         </div>
 
         {/* Filter Pills & View Mode */}
-        <div className="flex items-center justify-between md:justify-end gap-2 overflow-x-auto">
+        <div className="flex items-center justify-between md:justify-end gap-2 min-w-0">
           {/* Category Pills */}
-          <div className="flex items-center gap-1">
+          <div className="flex items-center gap-1 overflow-x-auto min-w-0 py-0.5">
             {[
               { id: "all", label: `All (${counts.all})` },
               { id: "images", label: `Images (${counts.images})` },
@@ -463,7 +463,7 @@ export default function FilesPage() {
               <button
                 key={tab.id}
                 onClick={() => setSelectedFilter(tab.id)}
-                className={`px-3 py-1.5 rounded-xl text-xs font-medium transition-all cursor-pointer whitespace-nowrap ${selectedFilter === tab.id
+                className={`px-3 py-1.5 rounded-xl text-xs font-medium transition-all cursor-pointer whitespace-nowrap shrink-0 ${selectedFilter === tab.id
                   ? "bg-ink text-white font-semibold shadow-2xs"
                   : "bg-paper hover:bg-zinc-100 text-muted hover:text-ink border border-ink/5"
                   }`}
@@ -474,7 +474,7 @@ export default function FilesPage() {
           </div>
 
           {/* View Mode Toggle */}
-          <div className="flex items-center gap-0.5 border-l border-ink/10 pl-2 shrink-0">
+          <div className="flex items-center gap-0.5 border-l border-ink/10 pl-2 shrink-0 bg-white">
             <button
               type="button"
               onClick={() => setViewMode("list")}
@@ -552,156 +552,274 @@ export default function FilesPage() {
           </button>
         </div>
       ) : viewMode === "list" ? (
-        /* TABLE VIEW */
-        <div className="bg-white rounded-2xl border border-ink/10 overflow-hidden shadow-2xs">
-          <div className="overflow-x-auto">
-            <table className="w-full text-left text-sm min-w-[640px]">
-              <thead>
-                <tr className="bg-paper border-b border-ink/10 text-[11px] font-bold text-muted uppercase tracking-wider">
-                  <th className="py-3 px-5">File</th>
-                  <th className="py-3 px-4">Format</th>
-                  <th className="py-3 px-4">Size</th>
-                  <th className="py-3 px-4">Uploaded</th>
-                  <th className="py-3 px-5 text-right">Actions</th>
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-ink/5">
-                {filteredFiles.map((file) => {
-                  const meta = getFileMeta(file.mimeType, file.originalName);
-                  const Icon = meta.icon;
+        <>
+          {/* MOBILE LIST CARDS (Visible on mobile < md) */}
+          <div className="md:hidden divide-y divide-ink/5 bg-white rounded-2xl border border-ink/10 overflow-hidden shadow-2xs">
+            {filteredFiles.map((file) => {
+              const meta = getFileMeta(file.mimeType, file.originalName);
+              const Icon = meta.icon;
 
-                  return (
-                    <tr
-                      key={file.id}
-                      className="hover:bg-paper/70 transition-colors group cursor-pointer"
-                      onClick={() => setPreviewFile(file)}
-                    >
-                      {/* File Info */}
-                      <td className="py-3.5 px-5">
-                        <div className="flex items-center gap-3 max-w-xs sm:max-w-md">
-                          <div className="w-10 h-10 rounded-xl bg-paper border border-ink/10 flex items-center justify-center shrink-0 overflow-hidden">
-                            {meta.isImage ? (
-                              <img
-                                src={file.url}
-                                alt={file.originalName}
-                                className="w-full h-full object-cover transition-transform group-hover:scale-105"
-                                onError={(e) => {
-                                  e.target.style.display = "none";
-                                }}
-                              />
-                            ) : (
-                              <Icon className="w-4.5 h-4.5 text-muted" />
-                            )}
-                          </div>
+              return (
+                <div
+                  key={file.id}
+                  onClick={() => setPreviewFile(file)}
+                  className="p-3.5 hover:bg-paper/70 transition-colors flex flex-col gap-2.5 active:bg-paper cursor-pointer"
+                >
+                  <div className="flex items-start gap-3">
+                    {/* Thumbnail / Icon */}
+                    <div className="w-11 h-11 rounded-xl bg-paper border border-ink/10 flex items-center justify-center shrink-0 overflow-hidden">
+                      {meta.isImage ? (
+                        <img
+                          src={file.url}
+                          alt={file.originalName}
+                          className="w-full h-full object-cover"
+                          onError={(e) => {
+                            e.target.style.display = "none";
+                          }}
+                        />
+                      ) : (
+                        <Icon className="w-5 h-5 text-muted" />
+                      )}
+                    </div>
 
-                          <div className="min-w-0">
-                            <div className="font-semibold text-xs sm:text-sm text-ink truncate group-hover:text-purple transition-colors">
-                              {file.originalName}
-                            </div>
-                            <div className="font-mono text-[10px] text-muted truncate">
-                              {file.url}
-                            </div>
-                          </div>
-                        </div>
-                      </td>
-
-                      {/* Format Badge */}
-                      <td className="py-3.5 px-4 whitespace-nowrap">
+                    {/* File Metadata */}
+                    <div className="flex-1 min-w-0">
+                      <div className="font-semibold text-sm text-ink truncate">
+                        {file.originalName}
+                      </div>
+                      <div className="flex items-center gap-1.5 mt-1 text-xs text-muted flex-wrap">
                         <span
-                          className={`inline-block px-2 py-0.5 rounded-md text-[10px] font-bold border font-mono ${meta.color}`}
+                          className={`inline-block px-1.5 py-0.2 rounded font-mono text-xs font-bold border ${meta.color}`}
                         >
                           {meta.type}
                         </span>
-                      </td>
+                        <span>•</span>
+                        <span>{formatBytes(file.size)}</span>
+                        <span>•</span>
+                        <span>{formatDate(file.createdAt)}</span>
+                      </div>
+                    </div>
 
-                      {/* Size */}
-                      <td className="py-3.5 px-4 text-xs font-medium text-ink/80 whitespace-nowrap">
-                        {formatBytes(file.size)}
-                      </td>
+                    {/* Quick Delete */}
+                    <button
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        handleDelete(file.id);
+                      }}
+                      disabled={deletingId === file.id}
+                      className="p-2 text-muted hover:text-rose-600 hover:bg-rose-50 rounded-lg transition-colors cursor-pointer disabled:opacity-50 shrink-0"
+                      title="Delete file"
+                    >
+                      <Trash2 className="w-4 h-4" />
+                    </button>
+                  </div>
 
-                      {/* Upload Date */}
-                      <td className="py-3.5 px-4 text-xs text-muted whitespace-nowrap">
-                        {formatDate(file.createdAt)}
-                      </td>
+                  {/* Actions Strip */}
+                  <div
+                    className="flex items-center justify-between gap-2 pt-1 border-t border-ink/5"
+                    onClick={(e) => e.stopPropagation()}
+                  >
+                    <button
+                      onClick={() => handleCopyLink(file.url, file.id)}
+                      className="flex-1 flex items-center justify-center gap-1.5 bg-paper hover:bg-lavender/50 text-ink border border-ink/10 rounded-lg py-1.5 px-2.5 text-xs font-semibold transition-colors cursor-pointer"
+                    >
+                      {copiedFileId === file.id ? (
+                        <>
+                          <Check className="w-3.5 h-3.5 text-emerald-600" />
+                          <span className="text-emerald-700">Copied CDN URL</span>
+                        </>
+                      ) : (
+                        <>
+                          <Copy className="w-3.5 h-3.5 text-muted" />
+                          <span>Copy CDN Link</span>
+                        </>
+                      )}
+                    </button>
 
-                      {/* Actions */}
-                      <td
-                        className="py-3.5 px-5 text-right whitespace-nowrap"
-                        onClick={(e) => e.stopPropagation()}
+                    <button
+                      onClick={() => setPreviewFile(file)}
+                      className="flex items-center justify-center gap-1 bg-paper hover:bg-lavender/50 text-ink border border-ink/10 rounded-lg py-1.5 px-3 text-xs font-semibold transition-colors cursor-pointer"
+                    >
+                      <Eye className="w-3.5 h-3.5 text-muted" />
+                      <span>Details</span>
+                    </button>
+
+                    <a
+                      href={file.url}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="p-1.5 text-muted hover:text-ink hover:bg-paper rounded-lg transition-colors cursor-pointer"
+                      title="Open direct URL"
+                    >
+                      <ExternalLink className="w-3.5 h-3.5" />
+                    </a>
+                  </div>
+                </div>
+              );
+            })}
+
+            {/* Mobile Footer */}
+            <div className="border-t border-ink/5 bg-paper/60 px-4 py-3 flex items-center justify-between text-xs text-muted">
+              <span>
+                Showing <span className="font-semibold text-ink">{filteredFiles.length}</span> of {files?.length || 0}
+              </span>
+              <span className="font-medium text-ink/80">
+                Total: {formatBytes(totalSize)}
+              </span>
+            </div>
+          </div>
+
+          {/* DESKTOP TABLE VIEW */}
+          <div className="hidden md:block bg-white rounded-2xl border border-ink/10 overflow-hidden shadow-2xs">
+            <div className="overflow-x-auto">
+              <table className="w-full text-left text-sm min-w-[640px]">
+                <thead>
+                  <tr className="bg-paper border-b border-ink/10 text-[11px] font-bold text-muted uppercase tracking-wider">
+                    <th className="py-3 px-5">File</th>
+                    <th className="py-3 px-4">Format</th>
+                    <th className="py-3 px-4">Size</th>
+                    <th className="py-3 px-4">Uploaded</th>
+                    <th className="py-3 px-5 text-right">Actions</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-ink/5">
+                  {filteredFiles.map((file) => {
+                    const meta = getFileMeta(file.mimeType, file.originalName);
+                    const Icon = meta.icon;
+
+                    return (
+                      <tr
+                        key={file.id}
+                        className="hover:bg-paper/70 transition-colors group cursor-pointer"
+                        onClick={() => setPreviewFile(file)}
                       >
-                        <div className="inline-flex items-center gap-1.5">
-                          {/* Copy Link Button */}
-                          <button
-                            onClick={() => handleCopyLink(file.url, file.id)}
-                            className="inline-flex items-center gap-1 bg-white hover:bg-paper text-ink border border-ink/15 rounded-lg px-2.5 py-1 text-xs font-semibold cursor-pointer transition-colors shadow-2xs"
-                            title="Copy public CDN URL"
-                          >
-                            {copiedFileId === file.id ? (
-                              <>
-                                <Check className="w-3.5 h-3.5 text-emerald-600" />
-                                <span className="text-emerald-700">Copied</span>
-                              </>
-                            ) : (
-                              <>
-                                <Copy className="w-3.5 h-3.5 text-muted" />
-                                <span>Copy</span>
-                              </>
-                            )}
-                          </button>
+                        {/* File Info */}
+                        <td className="py-3.5 px-5">
+                          <div className="flex items-center gap-3 max-w-xs sm:max-w-md">
+                            <div className="w-10 h-10 rounded-xl bg-paper border border-ink/10 flex items-center justify-center shrink-0 overflow-hidden">
+                              {meta.isImage ? (
+                                <img
+                                  src={file.url}
+                                  alt={file.originalName}
+                                  className="w-full h-full object-cover transition-transform group-hover:scale-105"
+                                  onError={(e) => {
+                                    e.target.style.display = "none";
+                                  }}
+                                />
+                              ) : (
+                                <Icon className="w-4.5 h-4.5 text-muted" />
+                              )}
+                            </div>
 
-                          {/* Quick Preview Button */}
-                          <button
-                            onClick={() => setPreviewFile(file)}
-                            className="inline-flex items-center gap-1 bg-white hover:bg-paper text-ink border border-ink/15 rounded-lg px-2.5 py-1 text-xs font-semibold cursor-pointer transition-colors shadow-2xs"
-                            title="Preview details and code snippets"
-                          >
-                            <Eye className="w-3.5 h-3.5 text-muted" />
-                            <span>Preview</span>
-                          </button>
+                            <div className="min-w-0">
+                              <div className="font-semibold text-xs sm:text-sm text-ink truncate group-hover:text-purple transition-colors">
+                                {file.originalName}
+                              </div>
+                              {/* <div className="font-mono text-[10px] text-muted truncate">
+                                {file.url}
+                              </div> */}
+                            </div>
+                          </div>
+                        </td>
 
-                          {/* Open in new tab */}
-                          <a
-                            href={file.url}
-                            target="_blank"
-                            rel="noreferrer"
-                            className="p-1.5 text-muted hover:text-ink hover:bg-paper rounded-lg transition-colors cursor-pointer"
-                            title="Open direct URL in new tab"
+                        {/* Format Badge */}
+                        <td className="py-3.5 px-4 whitespace-nowrap">
+                          <span
+                            className={`inline-block px-2 py-0.5 rounded-md text-[10px] font-bold border font-mono ${meta.color}`}
                           >
-                            <ExternalLink className="w-3.5 h-3.5" />
-                          </a>
+                            {meta.type}
+                          </span>
+                        </td>
 
-                          {/* Delete */}
-                          <button
-                            onClick={() => handleDelete(file.id)}
-                            disabled={deletingId === file.id}
-                            className="p-1.5 text-muted hover:text-rose-600 hover:bg-rose-50 rounded-lg transition-colors cursor-pointer disabled:opacity-50"
-                            title="Delete file"
-                          >
-                            <Trash2 className="w-3.5 h-3.5" />
-                          </button>
-                        </div>
-                      </td>
-                    </tr>
-                  );
-                })}
-              </tbody>
-            </table>
+                        {/* Size */}
+                        <td className="py-3.5 px-4 text-xs font-medium text-ink/80 whitespace-nowrap">
+                          {formatBytes(file.size)}
+                        </td>
+
+                        {/* Upload Date */}
+                        <td className="py-3.5 px-4 text-xs text-muted whitespace-nowrap">
+                          {formatDate(file.createdAt)}
+                        </td>
+
+                        {/* Actions */}
+                        <td
+                          className="py-3.5 px-5 text-right whitespace-nowrap"
+                          onClick={(e) => e.stopPropagation()}
+                        >
+                          <div className="inline-flex items-center gap-1.5">
+                            {/* Copy Link Button */}
+                            <button
+                              onClick={() => handleCopyLink(file.url, file.id)}
+                              className="inline-flex items-center gap-1 bg-white hover:bg-paper text-ink border border-ink/15 rounded-lg px-2.5 py-1 text-xs font-semibold cursor-pointer transition-colors shadow-2xs"
+                              title="Copy public CDN URL"
+                            >
+                              {copiedFileId === file.id ? (
+                                <>
+                                  <Check className="w-3.5 h-3.5 text-emerald-600" />
+                                  <span className="text-emerald-700">Copied</span>
+                                </>
+                              ) : (
+                                <>
+                                  <Copy className="w-3.5 h-3.5 text-muted" />
+                                  <span>Copy</span>
+                                </>
+                              )}
+                            </button>
+
+                            {/* Quick Preview Button */}
+                            <button
+                              onClick={() => setPreviewFile(file)}
+                              className="inline-flex items-center gap-1 bg-white hover:bg-paper text-ink border border-ink/15 rounded-lg px-2.5 py-1 text-xs font-semibold cursor-pointer transition-colors shadow-2xs"
+                              title="Preview details and code snippets"
+                            >
+                              <Eye className="w-3.5 h-3.5 text-muted" />
+                              <span>Preview</span>
+                            </button>
+
+                            {/* Open in new tab */}
+                            <a
+                              href={file.url}
+                              target="_blank"
+                              rel="noreferrer"
+                              className="p-1.5 text-muted hover:text-ink hover:bg-paper rounded-lg transition-colors cursor-pointer"
+                              title="Open direct URL in new tab"
+                            >
+                              <ExternalLink className="w-3.5 h-3.5" />
+                            </a>
+
+                            {/* Delete */}
+                            <button
+                              onClick={() => handleDelete(file.id)}
+                              disabled={deletingId === file.id}
+                              className="p-1.5 text-muted hover:text-rose-600 hover:bg-rose-50 rounded-lg transition-colors cursor-pointer disabled:opacity-50"
+                              title="Delete file"
+                            >
+                              <Trash2 className="w-3.5 h-3.5" />
+                            </button>
+                          </div>
+                        </td>
+                      </tr>
+                    );
+                  })}
+                </tbody>
+              </table>
+            </div>
+
+            {/* Table Footer */}
+            <div className="border-t border-ink/5 bg-paper/60 px-5 py-3 flex flex-wrap items-center justify-between gap-2 text-xs text-muted">
+              <span>
+                Showing{" "}
+                <span className="font-semibold text-ink">
+                  {filteredFiles.length}
+                </span>{" "}
+                of {files.length} assets
+              </span>
+              <span className="font-medium text-ink/80">
+                Total Workspace Size: {formatBytes(totalSize)}
+              </span>
+            </div>
           </div>
-
-          {/* Table Footer */}
-          <div className="border-t border-ink/5 bg-paper/60 px-5 py-3 flex flex-wrap items-center justify-between gap-2 text-xs text-muted">
-            <span>
-              Showing{" "}
-              <span className="font-semibold text-ink">
-                {filteredFiles.length}
-              </span>{" "}
-              of {files.length} assets
-            </span>
-            <span className="font-medium text-ink/80">
-              Total Workspace Size: {formatBytes(totalSize)}
-            </span>
-          </div>
-        </div>
+        </>
       ) : (
         /* GRID VIEW */
         <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
