@@ -4,8 +4,8 @@ import Logo from '../ui/Logo'
 import { useCloud } from "../../context/CloudContext.jsx";
 
 const navigation = [
-  { to: '/approach', label: 'How it works' },
-  { to: '/about', label: 'API Docs' },
+  { to: '/how-it-works', label: 'How it works' },
+  { to: '/api-docs', label: 'API Docs' },
 ]
 
 export default function Header() {

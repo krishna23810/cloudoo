@@ -10,6 +10,7 @@ import FilesPage from "./pages/FilesPage.jsx";
 import IntegrationPage from "./pages/IntegrationPage.jsx";
 import LoginPage from "./pages/LoginPage.jsx";
 import RegisterPage from "./pages/RegisterPage.jsx";
+import HowItWorksPage from "./pages/HowItWorksPage.jsx";
 
 export default function App() {
   return (
@@ -25,6 +26,8 @@ export default function App() {
         <main className="flex-1 flex flex-col">
           <Routes>
             <Route path="/" element={<HomePage />} />
+            <Route path="/how-it-works" element={<HowItWorksPage />} />
+            <Route path="/api-docs" element={<IntegrationPage />} />
             <Route path="/login" element={<LoginPage />} />
             <Route path="/register" element={<RegisterPage />} />
             <Route path="/keys" element={<ApiKeysPage />} />
