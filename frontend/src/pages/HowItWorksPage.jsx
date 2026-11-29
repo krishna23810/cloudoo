@@ -107,10 +107,6 @@ def upload_asset(file_path):
       {/* HERO SECTION */}
       <section className="bg-gradient-to-b from-[#EEEAFB]/60 via-white to-white border-b border-zinc-100 pt-20 pb-16 px-6 sm:px-8">
         <div className="max-w-4xl mx-auto text-center">
-          <div className="inline-flex items-center gap-2 rounded-full bg-white border border-indigo-200/60 px-3.5 py-1 text-xs font-semibold text-indigo-700 shadow-xs mb-6">
-            <Sparkles className="w-3.5 h-3.5" />
-            <span>Developer Guide & Tutorial</span>
-          </div>
 
           <h1 className="text-4xl sm:text-5xl font-bold tracking-tight text-zinc-950 mb-6 font-heading leading-tight">
             How to use Cloudoo
@@ -352,11 +348,10 @@ def upload_asset(file_path):
                   <button
                     key={tab.id}
                     onClick={() => setActiveTab(tab.id)}
-                    className={`px-3 py-1.5 text-xs font-medium rounded-lg transition-colors cursor-pointer ${
-                      activeTab === tab.id
-                        ? "bg-zinc-800 text-white font-semibold"
-                        : "text-zinc-400 hover:text-zinc-200"
-                    }`}
+                    className={`px-3 py-1.5 text-xs font-medium rounded-lg transition-colors cursor-pointer ${activeTab === tab.id
+                      ? "bg-zinc-800 text-white font-semibold"
+                      : "text-zinc-400 hover:text-zinc-200"
+                      }`}
                   >
                     {tab.label}
                   </button>
@@ -412,7 +407,7 @@ def upload_asset(file_path):
               Sample Success Response (Status 201)
             </div>
             <pre className="text-emerald-400 overflow-x-auto leading-relaxed">
-{`{
+              {`{
   "message": "File uploaded successfully!",
   "file": {
     "id": "cm7829a1...",
