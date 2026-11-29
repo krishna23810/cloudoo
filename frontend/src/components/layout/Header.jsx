@@ -1,5 +1,5 @@
 import React from "react";
-import Logo from "./Logo.jsx";
+import Logo from "../ui/Logo";
 
 export default function Header({ user, activeTab, setActiveTab, onOpenAuth, onLogout, fileCount }) {
   return (

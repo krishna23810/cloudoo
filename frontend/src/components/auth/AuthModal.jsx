@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import Logo from "../layout/Logo.jsx";
+import Logo from "../ui/Logo";
 
 export default function AuthModal({ authMode, onClose, onLogin, onRegister }) {
   const [email, setEmail] = useState("");

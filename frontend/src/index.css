@@ -1,20 +1,85 @@
 @import "tailwindcss";
 
 @theme {
-  --color-odd-purple: #4f46e5;
-  --color-odd-purple-deep: #4338ca;
-  --color-odd-purple-light: #f1f0fd;
-  --color-odd-mint: #00df89;
-  --color-odd-mint-soft: #ecfdf5;
-  --color-odd-dark: #080c14;
-  --color-odd-dark-card: #0f1420;
-  --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-  --font-mono: 'JetBrains Mono', monospace;
+  --color-ink: #12151a;
+  --color-muted: #60666b;
+  --color-purple: #4b35d6;
+  --color-purple-dark: #3925b3;
+  --color-paper: #f8f9f6;
+  --color-lavender: #efecfc;
+  --color-mint: #58d89b;
+  --font-sans: 'Inter', sans-serif;
+  --font-heading: 'Exo 2', sans-serif;
 }
 
-body {
-  font-family: var(--font-sans);
-  background-color: #ffffff;
-  color: #0a0a0c;
-  -webkit-font-smoothing: antialiased;
+@layer base {
+  :root {
+    --gutter: clamp(24px, 6.6667vw, 96px);
+    font-family: var(--font-sans);
+    color: var(--color-ink);
+    background: white;
+    font-synthesis: none;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-heading);
+    font-weight: 600;
+    line-height: 1.08;
+  }
+
+  a,
+  button {
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  a:focus-visible,
+  button:focus-visible {
+    outline: 3px solid var(--color-purple);
+    outline-offset: 5px;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  /* Hide default scrollbars across all browsers */
+  html,
+  body {
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+
+  html::-webkit-scrollbar,
+  body::-webkit-scrollbar {
+    display: none;
+    width: 0;
+    height: 0;
+  }
+
+  section,
+  [id] {
+    scroll-margin-top: 24px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+      transition: none !important;
+    }
+  }
+}
+
+@utility site-container {
+  width: min(100%, 1440px);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
 }
