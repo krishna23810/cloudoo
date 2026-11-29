@@ -17,7 +17,7 @@ function ProtectedRoute({ children }) {
 
   if (isLoading) {
     return (
-      <div className="flex-1 flex flex-col items-center justify-center py-32 space-y-4">
+      <div className="flex-1 flex flex-col items-center justify-center py-32 space-y-4 min-h-screen">
         <div className="relative w-12 h-12 flex items-center justify-center">
           <div className="absolute inset-0 rounded-full border-3 border-purple/20 border-t-purple animate-spin" />
           <div className="w-2.5 h-2.5 rounded-full bg-purple" />
