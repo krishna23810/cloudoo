@@ -25,6 +25,7 @@ export default function ApiKeysPage() {
     apiKeys,
     createKey,
     deleteKey,
+    isLoading,
   } = useCloud();
 
   const [newKeyName, setNewKeyName] = useState("");
@@ -203,7 +204,14 @@ export default function ApiKeysPage() {
 
       {/* 3. API KEYS LIST (The Hero Section) */}
       <div className="space-y-4">
-        {apiKeys?.length === 0 ? (
+        {isLoading ? (
+          <div className="bg-white border border-ink/10 rounded-3xl p-16 flex flex-col items-center justify-center space-y-3 shadow-2xs">
+            <div className="w-8 h-8 rounded-full border-2 border-purple/20 border-t-purple animate-spin" />
+            <p className="text-xs font-semibold text-muted font-heading tracking-wide">
+              Fetching API credentials...
+            </p>
+          </div>
+        ) : apiKeys?.length === 0 ? (
           <div className="bg-white border border-dashed border-ink/15 rounded-3xl p-12 sm:p-16 text-center shadow-2xs">
             <div className="w-14 h-14 rounded-2xl bg-lavender flex items-center justify-center mx-auto mb-4 text-purple">
               <Key className="w-6 h-6" />

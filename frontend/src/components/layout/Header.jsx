@@ -1,10 +1,11 @@
 import { useState } from 'react'
-import { Link, NavLink } from 'react-router'
+import { Link, NavLink, useNavigate } from 'react-router'
 import { ChevronDown, Plus, X, Boxes } from 'lucide-react'
 import Logo from '../ui/Logo'
 import { useCloud } from "../../context/CloudContext.jsx";
 
 export default function Header() {
+  const navigate = useNavigate();
   const [menuOpen, setMenuOpen] = useState(false)
   const closeMenu = () => setMenuOpen(false)
   const {
@@ -15,6 +16,17 @@ export default function Header() {
     setSelectedProjectId,
     createProject,
   } = useCloud();
+
+  const handleLogout = () => {
+    logout();
+    navigate('/login');
+  };
+
+  const handleMobileLogout = () => {
+    logout();
+    closeMenu();
+    navigate('/login');
+  };
 
   const [showNewWorkspace, setShowNewWorkspace] = useState(false);
   const [newWorkspaceName, setNewWorkspaceName] = useState("");
@@ -112,7 +124,7 @@ export default function Header() {
                     </span>
                   </div>
                   <button
-                    onClick={logout}
+                    onClick={handleLogout}
                     className="bg-transparent hover:bg-white text-zinc-700 hover:text-zinc-950 border border-zinc-300 rounded-full px-3.5 py-1.5 text-xs font-medium transition-all cursor-pointer"
                   >
                     Sign out
@@ -192,7 +204,7 @@ export default function Header() {
                 {user ? (
                   <>
                     <button
-                      onClick={() => { logout(); closeMenu(); }}
+                      onClick={handleMobileLogout}
                       className="w-full text-center py-2 text-xs font-semibold text-zinc-600 hover:text-zinc-950 cursor-pointer"
                     >
                       Sign out ({user.name || user.email})

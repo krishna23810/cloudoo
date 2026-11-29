@@ -149,6 +149,7 @@ export default function FilesPage() {
     uploadMessage,
     uploadFile,
     deleteFile,
+    isLoading,
   } = useCloud();
 
   const fileInputRef = useRef(null);
@@ -501,7 +502,14 @@ export default function FilesPage() {
       </div>
 
       {/* 5. MAIN CONTENT: TABLE OR GRID VIEW */}
-      {files?.length === 0 ? (
+      {isLoading ? (
+        <div className="bg-white border border-ink/10 rounded-2xl p-16 flex flex-col items-center justify-center space-y-3 shadow-2xs">
+          <div className="w-8 h-8 rounded-full border-2 border-purple/20 border-t-purple animate-spin" />
+          <p className="text-xs font-semibold text-muted font-heading tracking-wide">
+            Loading workspace assets...
+          </p>
+        </div>
+      ) : files?.length === 0 ? (
         <div className="bg-white border border-dashed border-ink/15 rounded-2xl p-12 sm:p-16 text-center shadow-2xs">
           <div className="w-14 h-14 rounded-xl bg-lavender flex items-center justify-center mx-auto mb-4 text-purple">
             <HardDrive className="w-6 h-6" />

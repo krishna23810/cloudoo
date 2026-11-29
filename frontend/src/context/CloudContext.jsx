@@ -5,6 +5,7 @@ const CloudContext = createContext(null);
 
 export function CloudProvider({ children }) {
   const [user, setUser] = useState(api.auth.getUser());
+  const [isLoading, setIsLoading] = useState(Boolean(api.auth.getUser()));
   const [health, setHealth] = useState({ status: "checking...", storageProvider: "Loading..." });
 
   // Storage data
@@ -32,6 +33,7 @@ export function CloudProvider({ children }) {
   }, [user, selectedProjectId]);
 
   const loadAllData = async () => {
+    setIsLoading(true);
     try {
       const [projList, statsData] = await Promise.all([
         api.projects.list(),
@@ -56,6 +58,8 @@ export function CloudProvider({ children }) {
       }
     } catch (err) {
       console.error("Cloud data load error:", err);
+    } finally {
+      setIsLoading(false);
     }
   };
 
@@ -80,6 +84,7 @@ export function CloudProvider({ children }) {
     setApiKeys([]);
     setFiles([]);
     setSelectedProjectId("");
+    setIsLoading(false);
   };
 
   const createProject = async (name) => {
@@ -144,6 +149,7 @@ export function CloudProvider({ children }) {
 
   const value = {
     user,
+    isLoading,
     health,
     stats,
     projects,
