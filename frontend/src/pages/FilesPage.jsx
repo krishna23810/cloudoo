@@ -273,11 +273,11 @@ export default function FilesPage() {
       onDrop={handleDrop}
       onDragOver={handleDragOver}
       onDragLeave={handleDragLeave}
-      className="relative max-w-7xl mx-auto px-5 sm:px-8 py-8 sm:py-10 flex-1 space-y-6"
+      className="relative w-6xl mx-auto px-5 sm:px-8 py-8 sm:py-10 flex-1 space-y-6"
     >
       {/* Full-section Drag & Drop Active Overlay */}
       {isDragActive && (
-        <div className="absolute inset-0 z-40 bg-purple/10 backdrop-blur-xs border-2 border-dashed border-purple rounded-3xl m-4 flex flex-col items-center justify-center p-6 text-center pointer-events-none animate-in fade-in duration-200">
+        <div className="absolute inset-0 z-40 bg-purple/10 backdrop-blur-xs border-2 border-dashed border-purple rounded-2xl m-4 flex flex-col items-center justify-center p-6 text-center pointer-events-none animate-in fade-in duration-200">
           <div className="w-16 h-16 rounded-full bg-white shadow-xl flex items-center justify-center text-purple mb-4">
             <UploadCloud className="w-8 h-8 animate-bounce" />
           </div>
@@ -333,7 +333,7 @@ export default function FilesPage() {
 
       {/* Upload Toast Notification */}
       {uploadMessage && (
-        <div className="p-3.5 rounded-2xl bg-emerald-50 border border-emerald-200 text-emerald-900 text-xs sm:text-sm font-medium flex items-center justify-between gap-2 shadow-xs">
+        <div className="p-3.5 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-900 text-xs sm:text-sm font-medium flex items-center justify-between gap-2 shadow-xs">
           <div className="flex items-center gap-2">
             <span className="w-5 h-5 rounded-full bg-emerald-600 text-white flex items-center justify-center text-xs font-bold">
               ✓
@@ -346,12 +346,12 @@ export default function FilesPage() {
       {/* 2. REFINED COMPACT METRICS BAR */}
       <div className="grid grid-cols-1 md:grid-cols-3 gap-3.5">
         {/* Metric 1: Files Count */}
-        <div className="bg-white border border-ink/10 rounded-2xl p-4 sm:p-5 flex items-center justify-between shadow-2xs hover:border-ink/20 transition-all">
+        <div className="bg-white border border-ink/10 rounded-xl p-4 flex items-center justify-between shadow-2xs hover:border-ink/20 transition-all">
           <div className="space-y-1">
             <span className="text-[11px] font-bold text-muted uppercase tracking-wider">
               Stored Assets
             </span>
-            <div className="text-2xl font-bold tracking-tight text-ink">
+            <div className="text-xl font-bold tracking-tight text-ink">
               {files?.length ?? 0}
             </div>
             <div className="text-[11px] text-muted">
@@ -364,12 +364,12 @@ export default function FilesPage() {
         </div>
 
         {/* Metric 2: Storage Consumed */}
-        <div className="bg-white border border-ink/10 rounded-2xl p-4 sm:p-5 flex items-center justify-between shadow-2xs hover:border-ink/20 transition-all">
+        <div className="bg-white border border-ink/10 rounded-xl p-4 flex items-center justify-between shadow-2xs hover:border-ink/20 transition-all">
           <div className="space-y-1">
             <span className="text-[11px] font-bold text-muted uppercase tracking-wider">
               Storage Consumed
             </span>
-            <div className="text-2xl font-bold tracking-tight text-ink">
+            <div className="text-xl font-bold tracking-tight text-ink">
               {formatBytes(totalSize)}
             </div>
             <div className="text-[11px] text-emerald-700 flex items-center gap-1 font-medium">
@@ -383,12 +383,12 @@ export default function FilesPage() {
         </div>
 
         {/* Metric 3: Edge CDN Delivery */}
-        <div className="bg-white border border-ink/10 rounded-2xl p-4 sm:p-5 flex items-center justify-between shadow-2xs hover:border-ink/20 transition-all">
+        <div className="bg-white border border-ink/10 rounded-xl p-4 flex items-center justify-between shadow-2xs hover:border-ink/20 transition-all">
           <div className="space-y-1">
             <span className="text-[11px] font-bold text-muted uppercase tracking-wider">
               Edge CDN Status
             </span>
-            <div className="text-2xl font-bold tracking-tight text-ink flex items-center gap-2">
+            <div className="text-xl font-bold tracking-tight text-ink flex items-center gap-2">
               <span>Live & Cached</span>
               <span className="relative flex h-2.5 w-2.5">
                 <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-mint opacity-75"></span>
@@ -408,7 +408,7 @@ export default function FilesPage() {
       {/* 3. COMPACT DROP STRIP (low vertical profile) */}
       <div
         onClick={handleUploadClick}
-        className="group relative cursor-pointer overflow-hidden rounded-2xl border border-dashed border-ink/15 hover:border-purple bg-white hover:bg-lavender/30 px-5 py-3.5 transition-all shadow-2xs flex items-center justify-between gap-4"
+        className="group relative cursor-pointer overflow-hidden rounded-xl border border-dashed border-ink/15 hover:border-purple bg-white hover:bg-lavender/30 px-5 py-3.5 transition-all shadow-2xs flex items-center justify-between gap-4"
       >
         <div className="flex items-center gap-3">
           <div className="w-8 h-8 rounded-lg bg-lavender flex items-center justify-center text-purple group-hover:scale-105 transition-transform shrink-0">
@@ -428,7 +428,7 @@ export default function FilesPage() {
       </div>
 
       {/* 4. UNIFIED TOOLBAR: SEARCH, FILTERS & VIEW MODE */}
-      <div className="flex flex-col md:flex-row items-stretch md:items-center justify-between gap-3 bg-white border border-ink/10 rounded-2xl p-2.5 shadow-2xs">
+      <div className="flex flex-col md:flex-row items-stretch md:items-center justify-between gap-3 bg-white border border-ink/10 rounded-xl p-2.5 shadow-2xs">
         {/* Search */}
         <div className="relative flex-1 max-w-md">
           <Search className="w-4 h-4 text-muted absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
@@ -462,11 +462,10 @@ export default function FilesPage() {
               <button
                 key={tab.id}
                 onClick={() => setSelectedFilter(tab.id)}
-                className={`px-3 py-1.5 rounded-xl text-xs font-medium transition-all cursor-pointer whitespace-nowrap ${
-                  selectedFilter === tab.id
-                    ? "bg-ink text-white font-semibold shadow-2xs"
-                    : "bg-paper hover:bg-zinc-100 text-muted hover:text-ink border border-ink/5"
-                }`}
+                className={`px-3 py-1.5 rounded-xl text-xs font-medium transition-all cursor-pointer whitespace-nowrap ${selectedFilter === tab.id
+                  ? "bg-ink text-white font-semibold shadow-2xs"
+                  : "bg-paper hover:bg-zinc-100 text-muted hover:text-ink border border-ink/5"
+                  }`}
               >
                 {tab.label}
               </button>
@@ -478,11 +477,10 @@ export default function FilesPage() {
             <button
               type="button"
               onClick={() => setViewMode("list")}
-              className={`p-1.5 rounded-lg transition-colors cursor-pointer ${
-                viewMode === "list"
-                  ? "bg-lavender text-purple"
-                  : "text-muted hover:text-ink"
-              }`}
+              className={`p-1.5 rounded-lg transition-colors cursor-pointer ${viewMode === "list"
+                ? "bg-lavender text-purple"
+                : "text-muted hover:text-ink"
+                }`}
               title="Table view"
             >
               <LayoutList className="w-4 h-4" />
@@ -490,11 +488,10 @@ export default function FilesPage() {
             <button
               type="button"
               onClick={() => setViewMode("grid")}
-              className={`p-1.5 rounded-lg transition-colors cursor-pointer ${
-                viewMode === "grid"
-                  ? "bg-lavender text-purple"
-                  : "text-muted hover:text-ink"
-              }`}
+              className={`p-1.5 rounded-lg transition-colors cursor-pointer ${viewMode === "grid"
+                ? "bg-lavender text-purple"
+                : "text-muted hover:text-ink"
+                }`}
               title="Grid view"
             >
               <LayoutGrid className="w-4 h-4" />
@@ -505,8 +502,8 @@ export default function FilesPage() {
 
       {/* 5. MAIN CONTENT: TABLE OR GRID VIEW */}
       {files?.length === 0 ? (
-        <div className="bg-white border border-dashed border-ink/15 rounded-3xl p-12 sm:p-16 text-center shadow-2xs">
-          <div className="w-14 h-14 rounded-2xl bg-lavender flex items-center justify-center mx-auto mb-4 text-purple">
+        <div className="bg-white border border-dashed border-ink/15 rounded-2xl p-12 sm:p-16 text-center shadow-2xs">
+          <div className="w-14 h-14 rounded-xl bg-lavender flex items-center justify-center mx-auto mb-4 text-purple">
             <HardDrive className="w-6 h-6" />
           </div>
           <h3 className="text-lg font-bold text-ink mb-1 font-heading">
@@ -526,8 +523,8 @@ export default function FilesPage() {
           </button>
         </div>
       ) : filteredFiles.length === 0 ? (
-        <div className="bg-white border border-ink/10 rounded-3xl p-12 text-center shadow-2xs">
-          <div className="w-12 h-12 rounded-2xl bg-paper flex items-center justify-center mx-auto mb-3 text-muted">
+        <div className="bg-white border border-ink/10 rounded-2xl p-12 text-center shadow-2xs">
+          <div className="w-12 h-12 rounded-xl bg-paper flex items-center justify-center mx-auto mb-3 text-muted">
             <Search className="w-5 h-5" />
           </div>
           <h3 className="text-base font-semibold text-ink mb-1">
@@ -548,7 +545,7 @@ export default function FilesPage() {
         </div>
       ) : viewMode === "list" ? (
         /* TABLE VIEW */
-        <div className="bg-white rounded-3xl border border-ink/10 overflow-hidden shadow-2xs">
+        <div className="bg-white rounded-2xl border border-ink/10 overflow-hidden shadow-2xs">
           <div className="overflow-x-auto">
             <table className="w-full text-left text-sm">
               <thead>
@@ -708,7 +705,7 @@ export default function FilesPage() {
               <div
                 key={file.id}
                 onClick={() => setPreviewFile(file)}
-                className="group bg-white border border-ink/10 hover:border-purple rounded-2xl overflow-hidden shadow-2xs hover:shadow-md transition-all cursor-pointer flex flex-col justify-between"
+                className="group bg-white border border-ink/10 hover:border-purple rounded-xl overflow-hidden shadow-2xs hover:shadow-md transition-all cursor-pointer flex flex-col justify-between"
               >
                 {/* Media Preview Thumbnail */}
                 <div className="relative aspect-4/3 bg-paper flex items-center justify-center overflow-hidden border-b border-ink/5">
@@ -776,7 +773,7 @@ export default function FilesPage() {
           onClick={() => setPreviewFile(null)}
         >
           <div
-            className="bg-white border border-ink/15 rounded-3xl w-full max-w-2xl shadow-2xl overflow-hidden relative animate-in fade-in zoom-in-95 duration-150"
+            className="bg-white border border-ink/15 rounded-2xl w-full max-w-2xl shadow-2xl overflow-hidden relative animate-in fade-in zoom-in-95 duration-150"
             onClick={(e) => e.stopPropagation()}
           >
             {/* Modal Header */}
@@ -808,7 +805,7 @@ export default function FilesPage() {
             <div className="p-6 space-y-5">
               {/* Image Preview Box */}
               {previewFile.mimeType?.startsWith("image") ? (
-                <div className="rounded-2xl border border-ink/10 bg-paper overflow-hidden flex items-center justify-center max-h-72 p-2">
+                <div className="rounded-xl border border-ink/10 bg-paper overflow-hidden flex items-center justify-center max-h-72 p-2">
                   <img
                     src={previewFile.url}
                     alt={previewFile.originalName}
@@ -816,8 +813,8 @@ export default function FilesPage() {
                   />
                 </div>
               ) : (
-                <div className="rounded-2xl border border-ink/10 bg-paper p-8 flex flex-col items-center justify-center text-center">
-                  <div className="w-14 h-14 rounded-2xl bg-white border border-ink/10 flex items-center justify-center text-purple mb-3 shadow-2xs">
+                <div className="rounded-xl border border-ink/10 bg-paper p-8 flex flex-col items-center justify-center text-center">
+                  <div className="w-14 h-14 rounded-xl bg-white border border-ink/10 flex items-center justify-center text-purple mb-3 shadow-2xs">
                     <FileText className="w-7 h-7" />
                   </div>
                   <div className="font-semibold text-sm text-ink mb-1">
@@ -848,11 +845,10 @@ export default function FilesPage() {
                       <button
                         key={tab.id}
                         onClick={() => setActiveSnippetTab(tab.id)}
-                        className={`px-2 py-0.5 rounded text-[11px] font-semibold transition-colors cursor-pointer ${
-                          activeSnippetTab === tab.id
-                            ? "bg-white text-ink shadow-2xs"
-                            : "text-muted hover:text-ink"
-                        }`}
+                        className={`px-2 py-0.5 rounded text-[11px] font-semibold transition-colors cursor-pointer ${activeSnippetTab === tab.id
+                          ? "bg-white text-ink shadow-2xs"
+                          : "text-muted hover:text-ink"
+                          }`}
                       >
                         {tab.label}
                       </button>
