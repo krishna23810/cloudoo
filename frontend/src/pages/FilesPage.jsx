@@ -274,7 +274,7 @@ export default function FilesPage() {
       onDrop={handleDrop}
       onDragOver={handleDragOver}
       onDragLeave={handleDragLeave}
-      className="relative w-6xl mx-auto px-5 sm:px-8 py-8 sm:py-10 flex-1 space-y-6 mb-30"
+      className="relative w-full max-w-6xl mx-auto px-4 sm:px-8 py-6 sm:py-10 flex-1 space-y-6 mb-30 min-w-0"
     >
       {/* Full-section Drag & Drop Active Overlay */}
       {isDragActive && (
@@ -315,8 +315,8 @@ export default function FilesPage() {
         </div>
 
         {/* Primary Upload CTA */}
-        <div className="flex items-center gap-3">
-          <label className="group bg-ink hover:bg-mint hover:text-ink text-white rounded-full px-5 py-2.5 text-xs sm:text-sm font-semibold cursor-pointer transition-all duration-200 shadow-md hover:shadow-mint/20 inline-flex items-center gap-2 shrink-0">
+        <div className="flex items-center gap-3 w-full sm:w-auto">
+          <label className="w-full sm:w-auto justify-center group bg-ink hover:bg-mint hover:text-ink text-white rounded-full px-5 py-2.5 text-xs sm:text-sm font-semibold cursor-pointer transition-all duration-200 shadow-md hover:shadow-mint/20 inline-flex items-center gap-2 shrink-0">
             <UploadCloud className="w-4 h-4 transition-transform group-hover:-translate-y-0.5" />
             <span>
               {isUploading ? "Uploading to R2..." : "Upload File"}
@@ -555,7 +555,7 @@ export default function FilesPage() {
         /* TABLE VIEW */
         <div className="bg-white rounded-2xl border border-ink/10 overflow-hidden shadow-2xs">
           <div className="overflow-x-auto">
-            <table className="w-full text-left text-sm">
+            <table className="w-full text-left text-sm min-w-[640px]">
               <thead>
                 <tr className="bg-paper border-b border-ink/10 text-[11px] font-bold text-muted uppercase tracking-wider">
                   <th className="py-3 px-5">File</th>

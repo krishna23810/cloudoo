@@ -42,12 +42,12 @@ export default function App() {
       {/* Reset scroll on route change */}
       <ScrollToTop />
 
-      <div className="min-h-screen flex flex-col bg-white text-zinc-900 font-sans">
+      <div className="min-h-screen flex flex-col bg-white text-zinc-900 font-sans w-full overflow-x-hidden">
         {/* Navigation Header */}
         <Header />
 
         {/* Page Routes */}
-        <main className="flex-1 flex flex-col">
+        <main className="flex-1 flex flex-col w-full min-w-0 overflow-x-hidden">
           <Routes>
             <Route path="/" element={<HomePage />} />
             <Route path="/how-it-works" element={<HowItWorksPage />} />

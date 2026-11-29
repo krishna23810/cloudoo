@@ -30,8 +30,8 @@ export default function Logo({ footer = false, dark = false }) {
   }
 
   return (
-    <Link to="/" className="flex items-center gap-2.5 group" aria-label="Cloudoo home">
-      <div className="relative h-8 w-8 shrink-0">
+    <Link to="/" className="flex items-center gap-2 sm:gap-2.5 group shrink-0" aria-label="Cloudoo home">
+      <div className="relative h-7 w-7 sm:h-8 sm:w-8 shrink-0">
         <img
           className="h-full w-full object-contain"
           src={brandSymbol}
@@ -39,12 +39,12 @@ export default function Logo({ footer = false, dark = false }) {
         />
       </div>
       <span
-        className={`font-heading font-semibold text-[24px] leading-none tracking-tight ${dark ? 'text-white' : 'text-[#12151a]'
+        className={`font-heading font-semibold text-[21px] sm:text-[24px] leading-none tracking-tight ${dark ? 'text-white' : 'text-[#12151a]'
           }`}
       >
         cloudoo
       </span>
-      <span className="text-[10px] font-medium tracking-wide text-[#4338ca] bg-indigo-50/80 border border-indigo-100 px-2 py-0.5 rounded-full ml-1">
+      <span className="hidden sm:inline-flex text-[10px] font-medium tracking-wide text-[#4338ca] bg-indigo-50/80 border border-indigo-100 px-2 py-0.5 rounded-full ml-1">
         by Oddsteal
       </span>
     </Link>

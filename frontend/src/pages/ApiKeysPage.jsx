@@ -84,7 +84,7 @@ export default function ApiKeysPage() {
   const uploadApiUrl = `${import.meta.env.VITE_API_URL || "https://cloudoo-api.oddsteal.tech"}/v1/files/upload`;
 
   return (
-    <section className="w-6xl mx-auto px-5 sm:px-8 py-8 sm:py-10 flex-1 space-y-6 mb-30">
+    <section className="w-full max-w-6xl mx-auto px-4 sm:px-8 py-6 sm:py-10 flex-1 space-y-6 mb-30 min-w-0">
       {/* 1. TOP HEADER & INLINE GENERATE FORM */}
       <div className="flex flex-col lg:flex-row justify-between items-start lg:items-center gap-5 pb-1">
         <div>

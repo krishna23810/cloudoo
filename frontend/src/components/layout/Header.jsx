@@ -55,18 +55,18 @@ export default function Header() {
   return (
     <>
       <header className="sticky top-0 z-50 w-full border-b border-ink/10 bg-[#EEEAFB] transition-all duration-200">
-        <div className="mx-auto flex h-13 max-w-7xl items-center justify-between px-6 sm:px-8">
+        <div className="mx-auto flex h-13 max-w-7xl items-center justify-between px-3.5 sm:px-8 gap-2">
           {/* Brand Logo & Workspace Switcher */}
-          <div className="flex items-center gap-3">
+          <div className="flex items-center gap-2 sm:gap-3 min-w-0">
             <Logo />
 
             {user && (
-              <div className="flex items-center gap-1.5 pl-3 border-l border-zinc-300">
-                <div className="relative inline-block">
+              <div className="flex items-center gap-1 sm:gap-1.5 pl-2 sm:pl-3 border-l border-zinc-300 min-w-0">
+                <div className="relative inline-block max-w-[110px] sm:max-w-[200px]">
                   <select
                     value={selectedProjectId || ""}
                     onChange={(e) => setSelectedProjectId(e.target.value)}
-                    className="appearance-none bg-white hover:bg-zinc-50 border border-zinc-300 rounded-lg pl-2.5 pr-7 py-1 text-sm font-semibold text-zinc-900 focus:outline-none focus:ring-2 focus:ring-indigo-500 cursor-pointer shadow-2xs transition-colors"
+                    className="appearance-none bg-white hover:bg-zinc-50 border border-zinc-300 rounded-lg pl-2 pr-6 py-1 text-xs sm:text-sm font-semibold text-zinc-900 focus:outline-none focus:ring-2 focus:ring-indigo-500 cursor-pointer shadow-2xs transition-colors w-full truncate"
                   >
                     {projects?.map((p) => (
                       <option key={p.id} value={p.id}>
@@ -74,13 +74,13 @@ export default function Header() {
                       </option>
                     ))}
                   </select>
-                  <ChevronDown className="w-3.5 h-3.5 text-zinc-500 absolute right-2 top-1/2 -translate-y-1/2 pointer-events-none" />
+                  <ChevronDown className="w-3.5 h-3.5 text-zinc-500 absolute right-1.5 top-1/2 -translate-y-1/2 pointer-events-none" />
                 </div>
 
                 <button
                   type="button"
                   onClick={() => setShowNewWorkspace(true)}
-                  className="w-6 h-6 rounded-md bg-white hover:bg-zinc-50 border border-zinc-300 flex items-center justify-center text-zinc-700 hover:text-zinc-950 transition-colors cursor-pointer shadow-2xs"
+                  className="w-6 h-6 rounded-md bg-white hover:bg-zinc-50 border border-zinc-300 flex items-center justify-center text-zinc-700 hover:text-zinc-950 transition-colors cursor-pointer shadow-2xs shrink-0"
                   title="Create new workspace"
                 >
                   <Plus className="w-3.5 h-3.5" />
@@ -156,7 +156,7 @@ export default function Header() {
             aria-expanded={menuOpen}
             aria-controls="mobile-navigation"
             aria-label={menuOpen ? 'Close menu' : 'Open menu'}
-            className="flex size-10 items-center justify-center rounded-full border border-ink/10 bg-white/50 text-ink transition-colors hover:bg-paper min-[901px]:hidden"
+            className="flex size-9 sm:size-10 items-center justify-center rounded-full border border-ink/10 bg-white/50 text-ink transition-colors hover:bg-paper min-[901px]:hidden shrink-0"
           >
             <span className="sr-only">{menuOpen ? 'Close' : 'Menu'}</span>
             <div className="flex flex-col gap-1.5">
