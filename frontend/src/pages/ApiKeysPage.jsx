@@ -9,14 +9,19 @@ import {
   EyeOff,
   Terminal,
   ShieldCheck,
-  AlertTriangle,
   Link2,
   CalendarDays,
+  Code2,
+  ChevronDown,
+  ChevronRight,
+  Sparkles,
 } from "lucide-react";
 import { useCloud } from "../context/CloudContext.jsx";
 
 export default function ApiKeysPage() {
   const {
+    projects,
+    selectedProjectId,
     apiKeys,
     createKey,
     deleteKey,
@@ -26,28 +31,29 @@ export default function ApiKeysPage() {
   const [copiedKeyId, setCopiedKeyId] = useState(null);
   const [visibleKeys, setVisibleKeys] = useState({});
   const [revokingId, setRevokingId] = useState(null);
+  const [expandedKeySnippet, setExpandedKeySnippet] = useState(null);
+  const [terminalTab, setTerminalTab] = useState("curl"); // 'curl', 'js', 'python'
 
+  const activeProject = projects?.find((p) => p.id === selectedProjectId);
   const activeKey = apiKeys?.[0];
 
-  const handleCopyKey = (key, id) => {
-    if (!key) return;
-
-    navigator.clipboard?.writeText(key);
+  const handleCopyKey = (text, id) => {
+    if (!text) return;
+    navigator.clipboard?.writeText(text);
     setCopiedKeyId(id);
     setTimeout(() => setCopiedKeyId(null), 2000);
   };
 
   const handleCreateKey = (event) => {
     event.preventDefault();
-
-    createKey(newKeyName.trim() || "Default Key");
+    createKey(newKeyName.trim() || "Public API Key");
     setNewKeyName("");
   };
 
   const toggleVisibility = (id) => {
-    setVisibleKeys((previous) => ({
-      ...previous,
-      [id]: !previous[id],
+    setVisibleKeys((prev) => ({
+      ...prev,
+      [id]: !prev[id],
     }));
   };
 
@@ -57,9 +63,7 @@ export default function ApiKeysPage() {
     );
 
     if (!confirmed) return;
-
     setRevokingId(id);
-
     try {
       await deleteKey(id);
     } finally {
@@ -69,147 +73,183 @@ export default function ApiKeysPage() {
 
   const maskKey = (key) => {
     if (!key) return "pk_live_...";
-
     if (key.length <= 16) {
       return `${key.slice(0, 4)}••••••••••••`;
     }
-
     return `${key.slice(0, 12)}••••••••••••${key.slice(-4)}`;
   };
 
+  // Base API upload endpoint
+  const uploadApiUrl =
+    typeof window !== "undefined"
+      ? `${window.location.origin.replace(":5173", ":5000")}/api/files/upload`
+      : "http://localhost:5000/api/files/upload";
+
   return (
-    <section className="max-w-[1160px] mx-auto px-5 sm:px-6 py-8 sm:py-10 flex-1 space-y-7">
-      {/* Page heading */}
-      <div className="flex flex-col lg:flex-row justify-between items-start lg:items-end gap-5">
-        <div className="max-w-2xl">
-          <div className="inline-flex items-center gap-2 rounded-full border border-indigo-100 bg-indigo-50/70 px-3 py-1.5 mb-4">
-            <ShieldCheck className="w-3.5 h-3.5 text-indigo-600" />
-            <span className="text-[11px] font-semibold tracking-wide text-indigo-700 uppercase">
-              Developer credentials
+    <section className="w-6xl mx-auto px-5 sm:px-8 py-8 sm:py-10 flex-1 space-y-6 mb-30">
+      {/* 1. TOP HEADER & INLINE GENERATE FORM */}
+      <div className="flex flex-col lg:flex-row justify-between items-start lg:items-center gap-5 pb-1">
+        <div>
+          <div className="flex items-center gap-2.5">
+            <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-ink font-heading">
+              Public API Keys
+            </h1>
+            <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-lavender text-purple border border-purple/20">
+              {apiKeys?.length || 0} {apiKeys?.length === 1 ? "Key" : "Keys"}
             </span>
           </div>
-
-          <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-zinc-950">
-            Public API keys
-          </h1>
-
-          <p className="text-sm text-zinc-600 mt-2 leading-relaxed">
-            Create scoped public keys for each application, frontend form, or
-            environment. Include the key in the{" "}
-            <code className="bg-zinc-100 text-zinc-800 px-1.5 py-0.5 rounded font-mono text-xs">
+          <p className="text-sm text-muted mt-1 max-w-xl">
+            Authenticate uploads from frontend apps, mobile clients, and terminal scripts via the{" "}
+            <code className="font-mono text-xs bg-paper border border-ink/10 px-1.5 py-0.5 rounded text-purple font-semibold">
               x-api-key
             </code>{" "}
-            header to authenticate upload requests.
+            header for{" "}
+            <span className="font-semibold text-ink">
+              {activeProject?.name || "current workspace"}
+            </span>
+            .
           </p>
         </div>
 
+        {/* Generate Key Form */}
         <form
           onSubmit={handleCreateKey}
           className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2 w-full lg:w-auto"
         >
           <input
             type="text"
-            placeholder="Key label (e.g. Mobile App)"
+            placeholder="Key name (e.g. Mobile App Staging)"
             value={newKeyName}
-            onChange={(event) => setNewKeyName(event.target.value)}
-            className="bg-white border border-zinc-300 rounded-xl px-4 py-2.5 text-sm text-zinc-900 placeholder:text-zinc-400 focus:outline-none focus:ring-2 focus:ring-indigo-500 w-full sm:w-64"
+            onChange={(e) => setNewKeyName(e.target.value)}
+            className="bg-white border border-ink/15 rounded-full px-4 py-2 text-xs sm:text-sm text-ink placeholder:text-muted focus:outline-none focus:ring-2 focus:ring-purple focus:border-transparent w-full sm:w-64 shadow-2xs transition-all"
           />
 
           <button
             type="submit"
-            className="bg-zinc-950 hover:bg-zinc-800 text-white rounded-xl px-4 py-2.5 text-sm font-semibold cursor-pointer shrink-0 transition-all inline-flex items-center justify-center gap-1.5 shadow-lg shadow-zinc-950/10"
+            className="bg-ink hover:bg-mint hover:text-ink text-white rounded-full px-5 py-2.5 text-xs sm:text-sm font-semibold cursor-pointer shrink-0 transition-all duration-200 inline-flex items-center justify-center gap-2 shadow-md hover:shadow-mint/20"
           >
             <Plus className="w-4 h-4" />
-            Generate key
+            <span>Generate Key</span>
           </button>
         </form>
       </div>
 
-      {/* Overview */}
-      <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-        <SummaryCard
-          icon={<Key className="w-4 h-4 text-indigo-600" />}
-          label="Active keys"
-          value={apiKeys?.length ?? 0}
-          description="Keys available in this workspace"
-        />
+      {/* 2. COMPACT STAT & INTEGRATION BAR (Height-efficient) */}
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-3.5">
+        {/* Metric 1: Active Keys */}
+        <div className="bg-white border border-ink/10 rounded-2xl p-4 flex items-center justify-between shadow-2xs hover:border-ink/20 transition-all">
+          <div className="space-y-1">
+            <span className="text-[11px] font-bold text-muted uppercase tracking-wider">
+              Active Credentials
+            </span>
+            <div className="text-xl font-bold tracking-tight text-ink">
+              {apiKeys?.length ?? 0}
+            </div>
+            <div className="text-[11px] text-muted truncate max-w-[200px]">
+              Scoped to {activeProject?.name || "Workspace"}
+            </div>
+          </div>
+          <div className="w-10 h-10 rounded-xl bg-purple/10 border border-purple/20 flex items-center justify-center text-purple">
+            <Key className="w-5 h-5" />
+          </div>
+        </div>
 
-        <SummaryCard
-          icon={<Link2 className="w-4 h-4 text-emerald-600" />}
-          label="Auth header"
-          value="x-api-key"
-          description="Required for upload requests"
-        />
+        {/* Metric 2: Auth Header */}
+        <div className="bg-white border border-ink/10 rounded-2xl p-4 flex items-center justify-between shadow-2xs hover:border-ink/20 transition-all">
+          <div className="space-y-1">
+            <span className="text-[11px] font-bold text-muted uppercase tracking-wider">
+              Header Authentication
+            </span>
+            <div className="text-xl font-bold font-mono tracking-tight text-purple flex items-center gap-2">
+              <span>x-api-key</span>
+              <button
+                type="button"
+                onClick={() => handleCopyKey("x-api-key", "header-name")}
+                className="text-muted hover:text-purple p-1 transition-colors cursor-pointer"
+                title="Copy header name"
+              >
+                {copiedKeyId === "header-name" ? (
+                  <Check className="w-3.5 h-3.5 text-emerald-600" />
+                ) : (
+                  <Copy className="w-3.5 h-3.5" />
+                )}
+              </button>
+            </div>
+            <div className="text-[11px] text-muted">
+              Pass in HTTP headers for upload requests
+            </div>
+          </div>
+          <div className="w-10 h-10 rounded-xl bg-emerald-50 border border-emerald-200 flex items-center justify-center text-emerald-600">
+            <Terminal className="w-5 h-5" />
+          </div>
+        </div>
 
-        <SummaryCard
-          icon={<ShieldCheck className="w-4 h-4 text-amber-600" />}
-          label="Security model"
-          value="Public key"
-          description="Safe for client-side integrations"
-        />
-      </div>
-
-      {/* Security notice */}
-      <div className="flex items-start gap-3 bg-amber-50/70 border border-amber-200 rounded-2xl p-4">
-        <AlertTriangle className="w-4.5 h-4.5 text-amber-600 shrink-0 mt-0.5" />
-
-        <div>
-          <p className="text-sm font-semibold text-amber-900">
-            Treat public keys as application credentials
-          </p>
-
-          <p className="text-xs text-amber-800 mt-1 leading-relaxed">
-            Use a separate key for every app or environment. If a key is
-            exposed, revoke it immediately and generate a replacement for the
-            affected application.
-          </p>
+        {/* Metric 3: Security & Scoping */}
+        <div className="bg-white border border-ink/10 rounded-2xl p-4 flex items-center justify-between shadow-2xs hover:border-ink/20 transition-all">
+          <div className="space-y-1">
+            <span className="text-[11px] font-bold text-muted uppercase tracking-wider">
+              Access Control
+            </span>
+            <div className="text-xl font-bold tracking-tight text-ink flex items-center gap-2">
+              <span>Public Scoped</span>
+              <span className="w-2 h-2 rounded-full bg-mint" />
+            </div>
+            <div className="text-[11px] text-muted">
+              Client-safe • Rotate or revoke anytime
+            </div>
+          </div>
+          <div className="w-10 h-10 rounded-xl bg-amber-50 border border-amber-200 flex items-center justify-center text-amber-600">
+            <ShieldCheck className="w-5 h-5" />
+          </div>
         </div>
       </div>
 
-      {/* Keys list */}
+      {/* 3. API KEYS LIST (The Hero Section) */}
       <div className="space-y-4">
         {apiKeys?.length === 0 ? (
-          <div className="bg-white border border-dashed border-zinc-300 rounded-3xl p-12 sm:p-16 text-center">
-            <div className="w-14 h-14 rounded-2xl bg-indigo-50 border border-indigo-100 flex items-center justify-center mx-auto mb-5 text-indigo-600">
+          <div className="bg-white border border-dashed border-ink/15 rounded-3xl p-12 sm:p-16 text-center shadow-2xs">
+            <div className="w-14 h-14 rounded-2xl bg-lavender flex items-center justify-center mx-auto mb-4 text-purple">
               <Key className="w-6 h-6" />
             </div>
 
-            <h3 className="text-lg font-bold text-zinc-950 mb-2">
+            <h3 className="text-lg font-bold text-ink mb-1 font-heading">
               No API keys in this workspace
             </h3>
 
-            <p className="text-sm text-zinc-500 mb-7 max-w-md mx-auto leading-relaxed">
-              Generate a public key to start uploading assets from your
-              applications, frontend forms, or terminal scripts.
+            <p className="text-xs sm:text-sm text-muted mb-6 max-w-md mx-auto leading-relaxed">
+              Generate a public key to start uploading assets from your code,
+              frontend forms, or terminal scripts.
             </p>
 
             <button
               onClick={() => createKey("Primary Public Key")}
-              className="bg-zinc-950 hover:bg-zinc-800 text-white rounded-full px-5 py-3 text-sm font-semibold cursor-pointer inline-flex items-center gap-2 shadow-lg shadow-zinc-950/10 transition-all"
+              className="bg-ink hover:bg-mint hover:text-ink text-white rounded-full px-5 py-2.5 text-xs font-semibold cursor-pointer inline-flex items-center gap-2 shadow-md transition-all duration-200"
             >
               <Plus className="w-4 h-4" />
-              Generate primary key
+              <span>Generate Primary Key</span>
             </button>
           </div>
         ) : (
           apiKeys?.map((apiKey) => {
             const isVisible = visibleKeys[apiKey.id];
             const isCopied = copiedKeyId === apiKey.id;
+            const isSnippetOpen = expandedKeySnippet === apiKey.id;
 
             return (
               <div
                 key={apiKey.id}
-                className="bg-white border border-zinc-200 rounded-2xl p-5 sm:p-6 transition-all hover:border-zinc-300 hover:shadow-lg hover:shadow-zinc-950/5"
+                className="bg-white border border-ink/10 rounded-2xl p-5 sm:p-6 transition-all shadow-2xs hover:border-ink/20 hover:shadow-md space-y-4"
               >
-                <div className="flex flex-col lg:flex-row justify-between items-start lg:items-center gap-5">
-                  {/* Key details */}
-                  <div className="space-y-3 min-w-0 flex-1">
+                {/* Key Header & Controls */}
+                <div className="flex flex-col lg:flex-row justify-between items-start lg:items-center gap-4">
+                  {/* Left: Key Identity & Key String */}
+                  <div className="space-y-2.5 min-w-0 flex-1">
                     <div className="flex flex-wrap items-center gap-2.5">
-                      <div className="w-8 h-8 rounded-xl bg-indigo-50 border border-indigo-100 flex items-center justify-center shrink-0">
-                        <Key className="w-4 h-4 text-indigo-600" />
+                      <div className="w-8 h-8 rounded-xl bg-lavender flex items-center justify-center text-purple shrink-0">
+                        <Key className="w-4 h-4" />
                       </div>
 
-                      <span className="text-base font-semibold text-zinc-950">
+                      <span className="text-base font-bold text-ink">
                         {apiKey.name}
                       </span>
 
@@ -217,25 +257,29 @@ export default function ApiKeysPage() {
                         <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" />
                         Active
                       </span>
+
+                      <span className="text-xs text-muted font-medium hidden sm:inline-block">
+                        • {activeProject?.name || "Workspace"}
+                      </span>
                     </div>
 
+                    {/* Masked Key Display Box */}
                     <div className="flex flex-wrap items-center gap-2">
                       <code
-                        className={`font-mono text-xs font-semibold px-3 py-2 rounded-xl border select-all transition-colors ${isVisible
-                          ? "bg-white text-zinc-900 border-zinc-300"
-                          : "bg-indigo-50/70 text-indigo-900 border-indigo-100"
+                        className={`font-mono text-xs font-semibold px-3 py-1.5 rounded-xl border select-all transition-colors ${isVisible
+                          ? "bg-white text-ink border-ink/20"
+                          : "bg-paper text-ink/80 border-ink/10"
                           }`}
                       >
                         {isVisible ? apiKey.key : maskKey(apiKey.key)}
                       </code>
 
+                      {/* Reveal Toggle */}
                       <button
                         type="button"
                         onClick={() => toggleVisibility(apiKey.id)}
-                        className="text-zinc-400 hover:text-zinc-700 hover:bg-zinc-100 p-2 rounded-lg transition-colors cursor-pointer"
-                        title={
-                          isVisible ? "Hide full key" : "Reveal full key"
-                        }
+                        className="text-muted hover:text-ink hover:bg-paper p-1.5 rounded-lg transition-colors cursor-pointer"
+                        title={isVisible ? "Hide full key" : "Reveal full key"}
                       >
                         {isVisible ? (
                           <EyeOff className="w-4 h-4" />
@@ -244,8 +288,9 @@ export default function ApiKeysPage() {
                         )}
                       </button>
 
-                      <span className="inline-flex items-center gap-1.5 text-[11px] text-zinc-400">
-                        <CalendarDays className="w-3.5 h-3.5" />
+                      {/* Date */}
+                      <span className="inline-flex items-center gap-1 text-[11px] text-muted ml-1">
+                        <CalendarDays className="w-3 h-3" />
                         Created{" "}
                         {new Date(apiKey.createdAt).toLocaleDateString(
                           "en-US",
@@ -259,11 +304,12 @@ export default function ApiKeysPage() {
                     </div>
                   </div>
 
-                  {/* Actions */}
-                  <div className="flex items-center gap-2 w-full lg:w-auto justify-start lg:justify-end pt-3 lg:pt-0 border-t border-zinc-100 lg:border-t-0">
+                  {/* Right: Actions */}
+                  <div className="flex items-center gap-2 w-full lg:w-auto justify-start lg:justify-end pt-3 lg:pt-0 border-t border-ink/5 lg:border-t-0">
+                    {/* Copy Key Button */}
                     <button
                       onClick={() => handleCopyKey(apiKey.key, apiKey.id)}
-                      className="inline-flex items-center gap-1.5 bg-white hover:bg-zinc-100 text-zinc-800 border border-zinc-300 rounded-xl px-3.5 py-2 text-xs font-semibold cursor-pointer transition-colors"
+                      className="inline-flex items-center gap-1.5 bg-white hover:bg-paper text-ink border border-ink/15 rounded-xl px-3.5 py-1.5 text-xs font-semibold cursor-pointer transition-colors shadow-2xs"
                     >
                       {isCopied ? (
                         <>
@@ -272,16 +318,39 @@ export default function ApiKeysPage() {
                         </>
                       ) : (
                         <>
-                          <Copy className="w-3.5 h-3.5 text-zinc-500" />
-                          <span>Copy key</span>
+                          <Copy className="w-3.5 h-3.5 text-muted" />
+                          <span>Copy Key</span>
                         </>
                       )}
                     </button>
 
+                    {/* Quick Code Drawer Toggle */}
+                    <button
+                      onClick={() =>
+                        setExpandedKeySnippet(
+                          isSnippetOpen ? null : apiKey.id
+                        )
+                      }
+                      className={`inline-flex items-center gap-1.5 border rounded-xl px-3 py-1.5 text-xs font-semibold cursor-pointer transition-colors shadow-2xs ${isSnippetOpen
+                        ? "bg-lavender text-purple border-purple/30"
+                        : "bg-white hover:bg-paper text-ink border-ink/15"
+                        }`}
+                    >
+                      <Code2 className="w-3.5 h-3.5" />
+                      <span>Code</span>
+                      {isSnippetOpen ? (
+                        <ChevronDown className="w-3.5 h-3.5 text-purple" />
+                      ) : (
+                        <ChevronRight className="w-3.5 h-3.5 text-muted" />
+                      )}
+                    </button>
+
+                    {/* Revoke Button */}
                     <button
                       onClick={() => handleRevoke(apiKey.id, apiKey.name)}
                       disabled={revokingId === apiKey.id}
-                      className="inline-flex items-center gap-1.5 text-rose-600 hover:bg-rose-50 border border-rose-200/80 rounded-xl px-3 py-2 text-xs font-semibold cursor-pointer transition-colors disabled:opacity-50"
+                      className="inline-flex items-center gap-1 text-rose-600 hover:bg-rose-50 border border-rose-200/80 rounded-xl px-3 py-1.5 text-xs font-semibold cursor-pointer transition-colors disabled:opacity-50"
+                      title="Permanently revoke this key"
                     >
                       <Trash2 className="w-3.5 h-3.5" />
                       <span>
@@ -290,104 +359,170 @@ export default function ApiKeysPage() {
                     </button>
                   </div>
                 </div>
+
+                {/* Inline Ready-to-use Code Drawer for this specific key */}
+                {isSnippetOpen && (
+                  <div className="pt-3 border-t border-ink/5 animate-in fade-in duration-150">
+                    <div className="bg-ink text-white rounded-2xl p-4 font-mono text-xs space-y-3">
+                      <div className="flex items-center justify-between">
+                        <span className="text-[11px] font-bold text-zinc-400 uppercase tracking-wider flex items-center gap-1.5">
+                          <Terminal className="w-3.5 h-3.5 text-mint" />
+                          Quick cURL with this Key
+                        </span>
+                        <button
+                          onClick={() =>
+                            handleCopyKey(
+                              `curl -X POST ${uploadApiUrl} \\\n  -H "x-api-key: ${apiKey.key}" \\\n  -F "file=@yourfile.jpg"`,
+                              `snippet-${apiKey.id}`
+                            )
+                          }
+                          className="bg-white/10 hover:bg-white/20 text-white rounded-lg px-2.5 py-1 text-[11px] font-semibold cursor-pointer flex items-center gap-1 transition-colors"
+                        >
+                          {copiedKeyId === `snippet-${apiKey.id}` ? (
+                            <>
+                              <Check className="w-3 h-3 text-mint" />
+                              <span className="text-mint font-bold">Copied!</span>
+                            </>
+                          ) : (
+                            <>
+                              <Copy className="w-3 h-3" />
+                              <span>Copy Command</span>
+                            </>
+                          )}
+                        </button>
+                      </div>
+
+                      <pre className="text-zinc-300 leading-relaxed overflow-x-auto p-2 bg-black/40 rounded-xl">
+                        {`curl -X POST ${uploadApiUrl} \\
+  -H "x-api-key: ${apiKey.key}" \\
+  -F "file=@yourfile.jpg"`}
+                      </pre>
+                    </div>
+                  </div>
+                )}
               </div>
             );
           })
         )}
       </div>
 
-      {/* Integration example */}
-      <div className="bg-zinc-950 text-white rounded-3xl overflow-hidden shadow-xl shadow-zinc-950/10">
-        <div className="p-6 sm:p-7 border-b border-white/10">
-          <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
-            <div className="flex items-start gap-3">
-              <div className="w-10 h-10 rounded-xl bg-white/10 border border-white/10 flex items-center justify-center shrink-0">
-                <Terminal className="w-4.5 h-4.5 text-emerald-400" />
-              </div>
-
-              <div>
-                <h3 className="text-base font-semibold">
-                  Start uploading in one request
-                </h3>
-
-                <p className="text-xs text-zinc-400 mt-1 max-w-md">
-                  Add your public key to the request header and send a multipart
-                  file upload to the Cloudoo gateway.
-                </p>
-              </div>
+      {/* 4. FAST MULTI-LANGUAGE DEVELOPER TERMINAL */}
+      <div className="bg-ink text-white rounded-3xl overflow-hidden shadow-xl">
+        {/* Terminal Header */}
+        <div className="p-5 sm:p-6 border-b border-white/10 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 bg-ink">
+          <div className="flex items-center gap-3">
+            <div className="w-9 h-9 rounded-xl bg-white/10 border border-white/10 flex items-center justify-center shrink-0">
+              <Terminal className="w-4.5 h-4.5 text-mint" />
             </div>
+            <div>
+              <h3 className="text-sm sm:text-base font-bold text-white font-heading">
+                Upload in One Request
+              </h3>
+              <p className="text-xs text-zinc-400">
+                Send multipart upload requests to the Cloudoo storage gateway
+              </p>
+            </div>
+          </div>
 
+          {/* Language Switcher Tabs */}
+          <div className="flex items-center gap-1 bg-white/10 p-1 rounded-xl">
+            {[
+              { id: "curl", label: "cURL" },
+              { id: "js", label: "JavaScript (Fetch)" },
+              { id: "python", label: "Python" },
+            ].map((tab) => (
+              <button
+                key={tab.id}
+                onClick={() => setTerminalTab(tab.id)}
+                className={`px-3 py-1 rounded-lg text-xs font-semibold transition-all cursor-pointer ${terminalTab === tab.id
+                  ? "bg-white text-ink shadow-xs"
+                  : "text-zinc-300 hover:text-white"
+                  }`}
+              >
+                {tab.label}
+              </button>
+            ))}
+          </div>
+        </div>
+
+        {/* Terminal Code Body */}
+        <div className="p-5 sm:p-6 space-y-4">
+          <div className="relative">
             <button
-              onClick={() =>
-                handleCopyKey(
-                  activeKey?.key || "pk_live_sample_key",
-                  "integration-header"
-                )
-              }
-              className="bg-white/10 hover:bg-white/15 border border-white/10 text-zinc-200 rounded-xl px-3.5 py-2 text-xs font-medium cursor-pointer transition-colors shrink-0 inline-flex items-center gap-1.5"
+              onClick={() => {
+                let code = "";
+                const key = activeKey?.key || "pk_live_your_key_here";
+                if (terminalTab === "curl") {
+                  code = `curl -X POST ${uploadApiUrl} \\\n  -H "x-api-key: ${key}" \\\n  -F "file=@profile.png"`;
+                } else if (terminalTab === "js") {
+                  code = `const formData = new FormData();\nformData.append("file", fileInput.files[0]);\n\nconst res = await fetch("${uploadApiUrl}", {\n  method: "POST",\n  headers: { "x-api-key": "${key}" },\n  body: formData,\n});\nconst { fileUrl } = await res.json();\nconsole.log("Uploaded CDN link:", fileUrl);`;
+                } else if (terminalTab === "python") {
+                  code = `import requests\n\nurl = "${uploadApiUrl}"\nheaders = {"x-api-key": "${key}"}\nfiles = {"file": open("profile.png", "rb")}\n\nresponse = requests.post(url, headers=headers, files=files)\nprint(response.json()["fileUrl"])`;
+                }
+                handleCopyKey(code, "terminal-code");
+              }}
+              className="absolute right-3 top-3 bg-white/10 hover:bg-white/20 text-white rounded-lg px-2.5 py-1 text-xs font-semibold cursor-pointer inline-flex items-center gap-1 transition-colors"
             >
-              {copiedKeyId === "integration-header" ? (
+              {copiedKeyId === "terminal-code" ? (
                 <>
-                  <Check className="w-3.5 h-3.5 text-emerald-400" />
-                  <span>Copied</span>
+                  <Check className="w-3.5 h-3.5 text-mint" />
+                  <span className="text-mint font-bold">Copied!</span>
                 </>
               ) : (
                 <>
                   <Copy className="w-3.5 h-3.5" />
-                  <span>Copy header</span>
+                  <span>Copy Code</span>
                 </>
               )}
             </button>
-          </div>
-        </div>
 
-        <div className="p-6 sm:p-7">
-          <div className="text-[10px] font-medium uppercase tracking-widest text-zinc-500 mb-3">
-            cURL example
-          </div>
-
-          <pre className="text-[12px] leading-relaxed font-mono overflow-x-auto text-zinc-300">
-            {`curl -X POST https://api.cloudoo.dev/v1/files/upload \\
-  -H "x-api-key: ${activeKey?.key || "pk_live_..."}" \\
+            <pre className="text-xs sm:text-sm font-mono leading-relaxed overflow-x-auto text-zinc-300 p-4 bg-black/50 rounded-2xl border border-white/5">
+              {terminalTab === "curl" &&
+                `curl -X POST ${uploadApiUrl} \\
+  -H "x-api-key: ${activeKey?.key || "pk_live_your_key_here"}" \\
   -F "file=@profile.png"`}
-          </pre>
 
-          <div className="mt-6 pt-5 border-t border-white/10">
-            <div className="text-[10px] font-medium uppercase tracking-widest text-zinc-500 mb-3">
-              Expected response
-            </div>
+              {terminalTab === "js" &&
+                `const formData = new FormData();
+formData.append("file", fileInput.files[0]);
 
-            <pre className="text-[12px] leading-relaxed font-mono overflow-x-auto text-emerald-300">
-              {`{
-  "success": true,
-  "fileUrl": "https://cdn.cloudoo.dev/files/profile.png"
-}`}
+const res = await fetch("${uploadApiUrl}", {
+  method: "POST",
+  headers: {
+    "x-api-key": "${activeKey?.key || "pk_live_your_key_here"}"
+  },
+  body: formData,
+});
+
+const data = await res.json();
+console.log("Live CDN Link:", data.fileUrl);`}
+
+              {terminalTab === "python" &&
+                `import requests
+
+url = "${uploadApiUrl}"
+headers = {
+    "x-api-key": "${activeKey?.key || "pk_live_your_key_here"}"
+}
+files = {"file": open("profile.png", "rb")}
+
+response = requests.post(url, headers=headers, files=files)
+print("Live CDN Link:", response.json()["fileUrl"])`}
             </pre>
+          </div>
+
+          {/* Expected Response */}
+          <div className="pt-3 border-t border-white/10 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 text-xs text-zinc-400">
+            <span className="flex items-center gap-1.5">
+              <span className="w-2 h-2 rounded-full bg-mint" />
+              Returns instant 200 OK with permanent Cloudflare R2 CDN URL
+            </span>
+            <code className="text-mint font-mono">
+              &#123; "success": true, "fileUrl": "https://pub-.../profile.png" &#125;
+            </code>
           </div>
         </div>
       </div>
     </section>
-  );
-}
-
-function SummaryCard({ icon, label, value, description }) {
-  return (
-    <div className="bg-white border border-zinc-200 rounded-2xl p-5 transition-all hover:border-zinc-300 hover:-translate-y-0.5 hover:shadow-lg hover:shadow-zinc-950/5">
-      <div className="flex items-center justify-between mb-4">
-        <span className="text-[11px] font-bold text-zinc-500 uppercase tracking-wider">
-          {label}
-        </span>
-
-        <div className="w-8 h-8 rounded-xl bg-zinc-50 border border-zinc-100 flex items-center justify-center">
-          {icon}
-        </div>
-      </div>
-
-      <div className="text-xl sm:text-2xl font-bold tracking-tight text-zinc-950 break-all">
-        {value}
-      </div>
-
-      <p className="text-xs text-zinc-500 mt-1">{description}</p>
-    </div>
   );
 }

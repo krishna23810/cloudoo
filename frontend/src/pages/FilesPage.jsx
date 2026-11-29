@@ -273,7 +273,7 @@ export default function FilesPage() {
       onDrop={handleDrop}
       onDragOver={handleDragOver}
       onDragLeave={handleDragLeave}
-      className="relative w-6xl mx-auto px-5 sm:px-8 py-8 sm:py-10 flex-1 space-y-6"
+      className="relative w-6xl mx-auto px-5 sm:px-8 py-8 sm:py-10 flex-1 space-y-6 mb-30"
     >
       {/* Full-section Drag & Drop Active Overlay */}
       {isDragActive && (
