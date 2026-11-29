@@ -4,7 +4,6 @@ import Logo from '../ui/Logo'
 import { useCloud } from "../../context/CloudContext.jsx";
 
 const navigation = [
-  { to: '/products', label: 'Features' },
   { to: '/approach', label: 'How it works' },
   { to: '/about', label: 'API Docs' },
 ]
