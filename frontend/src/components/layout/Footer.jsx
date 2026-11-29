@@ -5,15 +5,15 @@ const navigation = [
   {
     title: 'Products',
     links: [
-      { label: 'Our products', to: '/products' },
-      { label: 'Our approach', to: '/approach' },
+      { label: 'Our products', to: 'https://oddsteal.tech/products' },
+      { label: 'Our approach', to: 'https://oddsteal.tech/approach' },
     ],
   },
   {
     title: 'Explore',
     links: [
-      { label: 'Home', to: '/' },
-      { label: 'Our story', to: '/about' },
+      { label: 'Home', to: 'https://oddsteal.tech/' },
+      { label: 'Our story', to: 'https://oddsteal.tech/about' },
     ],
   },
 ]
