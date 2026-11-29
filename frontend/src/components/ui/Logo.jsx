@@ -31,7 +31,7 @@ export default function Logo({ footer = false, dark = false }) {
       <div className="relative h-8 w-8 shrink-0">
         <img
           className="h-full w-full object-contain"
-          src="/brand-symbol.svg"
+          src="/nav-symbol.svg"
           alt="Cloudoo"
         />
       </div>
