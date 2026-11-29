@@ -10,6 +10,7 @@
   --color-mint: #58d89b;
   --font-sans: 'Inter', sans-serif;
   --font-heading: 'Exo 2', sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
 }
 
 @layer base {
