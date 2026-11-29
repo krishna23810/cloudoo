@@ -1,5 +1,8 @@
 import React from 'react';
 import { Link } from 'react-router';
+import brandSymbol from '../../assets/brand-symbol.svg';
+import navSymbol from '../../assets/footer-symbol.svg';
+import footerSymbol from '../../assets/footer-line.svg';
 
 export default function Logo({ footer = false, dark = false }) {
   if (footer) {
@@ -11,7 +14,7 @@ export default function Logo({ footer = false, dark = false }) {
       >
         <img
           className="absolute top-0 left-0"
-          src="/footer-symbol.svg"
+          src={navSymbol}
           alt=""
         />
         <span className="absolute font-heading font-semibold left-[29px] top-px text-[23px] leading-[30px] tracking-[.115px]">
@@ -19,7 +22,7 @@ export default function Logo({ footer = false, dark = false }) {
         </span>
         <img
           className="absolute left-[23px] top-[26px]"
-          src="/footer-line.svg"
+          src={footerSymbol}
           alt=""
         />
       </Link>
@@ -31,7 +34,7 @@ export default function Logo({ footer = false, dark = false }) {
       <div className="relative h-8 w-8 shrink-0">
         <img
           className="h-full w-full object-contain"
-          src="/nav-symbol.svg"
+          src={brandSymbol}
           alt="Cloudoo"
         />
       </div>
@@ -41,9 +44,9 @@ export default function Logo({ footer = false, dark = false }) {
       >
         cloudoo
       </span>
-      {/* <span className="text-[10px] font-medium tracking-wide text-[#4338ca] bg-indigo-50/80 border border-indigo-100 px-2 py-0.5 rounded-full ml-1">
+      <span className="text-[10px] font-medium tracking-wide text-[#4338ca] bg-indigo-50/80 border border-indigo-100 px-2 py-0.5 rounded-full ml-1">
         by Oddsteal
-      </span> */}
+      </span>
     </Link>
   );
 }
