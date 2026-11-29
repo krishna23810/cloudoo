@@ -1,15 +1,12 @@
 import { useState } from 'react'
 import { Link, NavLink } from 'react-router'
 import Logo from '../ui/Logo'
-// import React from "react";
-// import { Link, NavLink } from "react-router";
-// import Logo from "./Logo.jsx";
 import { useCloud } from "../../context/CloudContext.jsx";
 
 const navigation = [
-  { to: '/products', label: 'Our products' },
-  { to: '/approach', label: 'Our approach' },
-  { to: '/about', label: 'About Oddsteal' },
+  { to: '/products', label: 'Features' },
+  { to: '/approach', label: 'How it works' },
+  { to: '/about', label: 'API Docs' },
 ]
 
 export default function Header() {
@@ -21,12 +18,7 @@ export default function Header() {
     <header className="sticky top-0 z-50 w-full border-b border-ink/10 bg-[#EEEAFB] transition-all duration-200">
       <div className="mx-auto flex h-13 max-w-7xl items-center justify-between px-6 sm:px-8">
         {/* Brand Logo */}
-        <div className="flex items-center gap-3">
-          <Logo />
-          <span className="text-[12px] font-bold tracking-wider uppercase bg-indigo-100 text-indigo-700 px-2 py-0.5 rounded-full ml-0.5">
-            Storage
-          </span>
-        </div>
+        <Logo />
 
         {/* Desktop Navigation */}
         <nav
@@ -76,7 +68,7 @@ export default function Header() {
                   onClick={() => setAuthModal("register")}
                   className="inline-flex items-center gap-2 rounded-full bg-ink px-4.5 py-2 text-xs font-semibold text-white transition-all duration-200 hover:bg-mint hover:text-ink hover:shadow-md hover:shadow-mint/20"
                 >
-                  Get started →
+                  Get API Key →
                 </button>
               </div>
             )}

@@ -44,7 +44,7 @@ export default function AuthModal() {
             <Logo />
           </div>
           <h2 className="text-2xl font-bold tracking-tight text-zinc-950 mt-1">
-            {mode === "login" ? "Sign in to Oddsteal Cloud" : "Create developer account"}
+            {mode === "login" ? "Sign in to Cloudoo" : "Create Cloudoo account"}
           </h2>
           <p className="text-xs text-zinc-500 mt-1">
             {mode === "login"
