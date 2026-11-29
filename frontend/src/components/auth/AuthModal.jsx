@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import Logo from "../layout/Logo.jsx";
+import Logo from "../ui/Logo.jsx";
 import { useCloud } from "../../context/CloudContext.jsx";
 
 export default function AuthModal() {
